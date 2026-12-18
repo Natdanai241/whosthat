@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16301f">
+<title>ใครเอ่ย? ปริศนาโลกสัตว์ — WHO'S THAT CREATURE?</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--br:#5b3b20;--ea:#8b5e34;--pa:#f6edd3;--go:#c9a24a;--g2:#ecd083;--ink:#2b2116;--i2:#6a5638;--red:#b2412c;--gr:#2f7a45}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Sarabun,system-ui,sans-serif;color:var(--pa);background:radial-gradient(ellipse at 15% -10%,rgba(120,170,90,.35),transparent 55%),radial-gradient(ellipse at 110% 110%,rgba(150,100,50,.4),transparent 55%),#13291b;background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.ff{font-family:Mitr,sans-serif;font-weight:500;margin:.2em 0 .4em}
+button,input{font:inherit}
+.btn{font-family:Mitr;background:linear-gradient(#2f6a42,#1d4a2c);color:var(--pa);border:1px solid var(--go);border-radius:99px;padding:.55em 1.2em;cursor:pointer;box-shadow:0 3px 0 #0e2416;display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:40px}
+.btn:active{transform:translateY(2px)}
+.btn.gold{background:linear-gradient(#f1d98f,#c9a24a);color:var(--ink)}
+.btn.red{background:linear-gradient(#c4553c,#8f2c1c)}
+.btn.gh{background:rgba(255,255,255,.08);box-shadow:none}
+.panel .btn.gh,.modal .btn.gh{color:var(--ink);background:rgba(255,255,255,.4)}
+.btn.sm{padding:.25em .8em;min-height:32px;font-size:.88em}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.inp{background:#fffaf0;border:2px solid var(--go);border-radius:12px;padding:.55em .8em;color:var(--ink);width:100%}
+.inp.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:1.3em;font-family:Mitr}
+.panel{background:linear-gradient(#f8f0d8,#ebdcb4);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 2px var(--go)}
+.panel h3{color:var(--br);margin:0 0 8px;font-size:1.02em}
+.mu{color:var(--i2);font-size:.9em}
+.scr{min-height:100vh;padding:18px;display:flex;flex-direction:column;align-items:center}
+.menu{justify-content:center;gap:10px;text-align:center}
+.logo{font-family:Mitr;font-size:clamp(46px,9vw,90px);color:var(--g2);text-shadow:0 3px 0 #6b4a1b,0 8px 24px #000a;margin:0;line-height:1.05}
+.sub{font-family:Mitr;font-size:clamp(20px,3.5vw,32px);color:#f3e3b0;margin:0}
+.en{font-family:Mitr;letter-spacing:.35em;color:#d8c48a;font-size:clamp(11px,2vw,15px)}
+.tagl{font-style:italic;color:#efe3bd}
+.fan{display:flex;justify-content:center;margin:6px 0}
+.fan .ac{width:clamp(90px,13vh,140px);margin:0 -12px;animation:fl 5s ease-in-out infinite}
+.fan .ac:first-child{rotate:-12deg;animation-delay:-1s}.fan .ac:last-child{rotate:12deg;animation-delay:-2.5s}
+@keyframes fl{50%{translate:0 -8px}}
+.mb{display:grid;gap:10px;width:min(420px,100%)}.mb .btn{width:100%;padding:.75em}
+.hdr{display:flex;align-items:center;gap:10px;width:100%;max-width:1100px;margin-bottom:14px}.hdr h2{margin:0;color:var(--g2);flex:1}
+.wrap{width:100%;max-width:720px;display:grid;gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.ch{border:2px solid #8b5e3455;border-radius:12px;padding:8px 10px;cursor:pointer;background:#fff6;color:var(--ink);flex:1;min-width:100px}
+.ch.on{border-color:var(--gr);background:#2f7a4522}.ch b{font-family:Mitr;font-weight:500;display:block}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.mc{cursor:pointer;text-align:center;padding:22px}.mc .ic{font-size:50px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #8b5e344d;cursor:pointer}
+.sw input{width:44px;height:24px;appearance:none;-webkit-appearance:none;background:#c8b78e;border-radius:99px;position:relative;cursor:pointer;margin:0;flex:none}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--gr)}.sw input:checked::after{left:23px}
+.ac{position:relative;aspect-ratio:3/4;border-radius:9%/7%;background:linear-gradient(160deg,#fbf4dc,#e6d3a2);padding:6%;display:flex;flex-direction:column;gap:3%;box-shadow:0 4px 10px #0006,inset 0 0 0 1.5px #a17d2c,inset 0 0 0 4px #f7edcf,inset 0 0 0 5px var(--go);transition:transform .25s,box-shadow .25s;container-type:inline-size;user-select:none;-webkit-user-select:none;color:var(--ink)}
+.ac .art{flex:1;min-height:0;border-radius:7%;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #3c280a73}
+.ac .art svg{position:absolute;left:4%;top:4%;width:92%;height:92%;filter:drop-shadow(0 2px 2px #0004)}
+.ac .nm{text-align:center;line-height:1.1;font-family:Mitr}
+.ac .nm b{display:block;font-weight:500;font-size:13px;font-size:clamp(7px,12.5cqw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac .nm small{display:block;font-size:9px;font-size:clamp(5px,8cqw,13px);color:#7a6440;white-space:nowrap;overflow:hidden}
+.ac .tg{position:absolute;left:9%;top:8%;background:#fffaebd9;border-radius:99px;padding:0 4px;font-size:9px;font-size:clamp(6px,8.5cqw,14px)}
+.ac .inf{position:absolute;top:3%;right:3%;width:20px;height:20px;width:clamp(14px,17cqw,28px);height:clamp(14px,17cqw,28px);border-radius:50%;border:1px solid #a17d2c;background:#f7edcf;color:#6b4a1b;font:italic 700 12px Georgia,serif;cursor:pointer;padding:0;z-index:3}
+.ac.ck{cursor:pointer}.ac.ck:hover{transform:translateY(-3px)}
+.ac.sel{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 0 0 3px #d0442e,0 10px 18px #0008}
+.ac.sel::after{content:'✕';position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:#d0442e;color:#fff;display:grid;place-items:center;font-weight:700;z-index:4}
+.ac.el{transform:scale(.93)}.ac.el .art,.ac.el .nm,.ac.el .tg{filter:grayscale(.95) brightness(.6) sepia(.35)}
+.stp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.stp span{border:3px solid var(--red);color:var(--red);font-family:Mitr;padding:1px 7px;rotate:-14deg;background:#faf0dcd9;border-radius:6px;font-size:12px;font-size:clamp(8px,13cqw,20px);white-space:nowrap}
+.ac.je{animation:je .7s}@keyframes je{35%{transform:scale(1.1) rotate(4deg)}}
+.ac.je .stp span{animation:sa .5s .1s backwards}@keyframes sa{from{scale:3;opacity:0}}
+.ac.sm2{box-shadow:0 0 0 3px var(--g2),0 0 22px 5px #ecd083bf}
+.ac.sm2::before{content:'★ สัตว์ลับ';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--g2);color:var(--ink);font:10px Mitr;padding:0 7px;border-radius:99px;z-index:4;white-space:nowrap}
+.dl{animation:dl .55s cubic-bezier(.2,.8,.3,1.15) backwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes dl{from{opacity:0;transform:translateY(-60vh) rotate(-25deg) scale(.6)}}
+.ac.mi{padding:5%}
+#game{display:grid;grid-template-rows:auto auto 1fr;height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(#0f2416,#173322);border-bottom:2px solid var(--go);flex-wrap:wrap}
+.brand{font-family:Mitr;color:var(--g2);white-space:nowrap}
+.pips{display:flex;gap:4px;flex:1;justify-content:center}
+.pip{border:1px solid #c9a24a80;border-radius:10px;padding:2px 7px;text-align:center;line-height:1.15;color:#cdbb8a;font-size:.78em}
+.pip b{display:block;font-family:Mitr;font-weight:500}
+.pip.cur{background:var(--g2);color:var(--ink);scale:1.08}.pip.done{background:#2f7a4580;color:#e8f5e0}
+.chc{border:1px solid var(--go);color:var(--g2);border-radius:99px;padding:3px 10px;font-family:Mitr;font-size:.85em;cursor:pointer;background:none}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--go);background:#ffffff10;color:var(--pa);cursor:pointer;flex:none}
+.ib.off{opacity:.35}
+.strip{background:#8f2c1c;color:#fff;text-align:center;padding:4px;font-size:.9em}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:12px;padding:10px 12px;min-height:0}
+.bw{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vmin,14px);width:min(100%,calc(100vh - 110px));width:min(100%,calc(100dvh - 110px));padding:clamp(8px,1.6vmin,16px);background:linear-gradient(160deg,#5b3b2099,#281a0eb3);border-radius:18px;box-shadow:inset 0 0 0 2px #c9a24a8c}
+.side{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;padding-bottom:10px}
+@media (max-aspect-ratio:1/1),(max-width:760px){#game{height:auto;min-height:100dvh;overflow:visible}.gm{grid-template-columns:1fr}.board{width:100%}.side{overflow:visible}.brand,.pip small{display:none}}
+.sec{display:flex;gap:12px;align-items:center;margin-top:8px}.sec .ac{width:80px;flex:none}.sec.hid .ac{filter:blur(9px)}
+.clues{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cs{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.cb{width:100%;aspect-ratio:1;border-radius:10px;border:2px dashed #8b5e3466;position:relative}
+.cb.v{border:2px solid var(--gr);background:#2f7a4526}.cb.h{border:2px solid var(--red);background:#b2412c22}
+.cb .ac{position:absolute;left:50%;top:50%;width:56%;transform:translate(-50%,-50%)}
+.cb.h .ac{transform:translate(-50%,-50%) rotate(90deg)}
+.cb.nw .ac{animation:pv .6s}.cb.h.nw .ac{animation:ph 1s}
+@keyframes pv{from{transform:translate(-50%,-160%) scale(1.5);opacity:0}}
+@keyframes ph{0%{transform:translate(-50%,-160%) scale(1.5);opacity:0}45%{transform:translate(-50%,-50%);opacity:1}}
+.cl{font:10.5px Mitr;padding:0 6px;border-radius:99px;white-space:nowrap}.cl.v{background:var(--gr);color:#fff}.cl.h{background:var(--red);color:#fff}
+.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.hand .ac.pk{transform:translateY(-8px);box-shadow:0 0 0 3px var(--g2),0 10px 18px #0006}
+.or{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;border-radius:12px;border:2px solid #fff8;font-family:Mitr;cursor:pointer;color:#fff}
+.ob small{font-family:Sarabun;font-size:.78em}
+.ob.v{background:linear-gradient(#3a8a55,#22643a)}.ob.h{background:linear-gradient(#c4553c,#922d1d)}.ob:disabled{opacity:.4;cursor:not-allowed}
+.ob i{border:2px solid #fff;border-radius:3px}.ob.v i{width:13px;height:19px}.ob.h i{width:19px;height:13px}
+.hint{background:#c9a24a26;border:1px dashed var(--go);border-radius:10px;padding:8px;font-size:.86em;margin-top:8px}
+.need{font-family:Mitr}.need .big{font-size:1.6em;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+.chip{background:#efe2bd;border:1px solid var(--go);border-radius:99px;padding:1px 9px;font-size:.85em;color:var(--ink)}.chip.r{background:#f6d6cc;border-color:var(--red)}.chip.t{background:#e3eed7}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.wait{display:flex;align-items:center;gap:10px;font-family:Mitr;color:var(--br)}
+.spin{width:22px;height:22px;border:3px solid #8b5e344d;border-top-color:var(--ea);border-radius:50%;animation:sp .8s linear infinite;flex:none}@keyframes sp{to{rotate:360deg}}
+.log{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-bottom:6px;font-size:.9em}
+.msg{background:#fff8;border-radius:10px;padding:3px 8px}.msg.sy{background:none;color:var(--i2);font-style:italic}.msg.bo{background:#2f7a4522}
+.pr{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;background:#fff8;margin-bottom:4px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#3fa35a}.dot.off{background:var(--red)}
+.tag{font:.75em Mitr;padding:1px 7px;border-radius:99px;background:#e9d7a6}.tag.g{background:var(--g2)}
+.bk{position:fixed;inset:0;background:#08100ab8;display:grid;place-items:center;z-index:50;padding:14px;backdrop-filter:blur(3px)}
+.modal{background:linear-gradient(#f8f0d8,#e9d9ae);color:var(--ink);border-radius:18px;padding:18px;max-width:540px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;position:relative;box-shadow:0 20px 60px #0009,inset 0 0 0 2px var(--go);animation:ri .35s}
+.modal.w{max-width:780px}.modal.c{text-align:center}@keyframes ri{from{transform:translateY(30px) scale(.95);opacity:0}}
+.mx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.3em;cursor:pointer;color:var(--br)}
+.det{display:grid;grid-template-columns:200px 1fr;gap:16px}@media(max-width:600px){.det{grid-template-columns:1fr}}
+.dart{aspect-ratio:1;border-radius:14px;position:relative;box-shadow:inset 0 0 0 2px var(--go);max-width:220px;width:100%;margin:0 auto}.dart svg{position:absolute;left:6%;top:6%;width:88%;height:88%}
+.et{font:clamp(26px,5vw,38px) Mitr;margin:4px 0}.et.w{color:var(--gr)}.et.l{color:var(--red)}
+.flip{width:140px;margin:8px auto;perspective:800px}.fi{animation:fa 1.2s .3s backwards}@keyframes fa{from{transform:rotateY(180deg) scale(.8)}}
+.ex{display:flex;gap:10px;align-items:center;background:#fff7;border-radius:12px;padding:8px;font-size:.9em;text-align:left;margin:6px 0}.ex .cb{width:58px;flex:none}
+.shk{animation:sk .5s}@keyframes sk{25%,75%{translate:-8px}50%{translate:8px}}
+.tr{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92vw,480px)}
+.toast{background:#1d3a27;color:#fff;border:1px solid var(--go);padding:9px 16px;border-radius:12px;text-align:center;animation:ri .3s;transition:opacity .4s}.toast.e{background:#7a2416}.toast.o{opacity:0}
+.ban{position:fixed;top:70px;left:50%;z-index:80;background:linear-gradient(#f1d98f,#c9a24a);color:var(--ink);padding:10px 26px;border-radius:16px;text-align:center;box-shadow:0 10px 30px #0008;animation:ba 2.8s forwards;pointer-events:none;max-width:92vw}
+.ban b{display:block;font:1.3em Mitr}
+@keyframes ba{0%{transform:translate(-50%,-140px)}12%,85%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-30px);opacity:0}}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}.cf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px 8px;animation:fa2 linear forwards}@keyframes fa2{to{transform:translateY(110vh) rotate(720deg)}}
+.err{background:#f6d6cc;border:1px solid var(--red);color:#7a2416;border-radius:10px;padding:8px 12px}
+.code{font:clamp(34px,7vw,52px) Mitr;letter-spacing:.3em;color:var(--br);text-align:center}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:14px;width:100%;max-width:1100px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.flt button{border:1px solid var(--go);background:#ffffff10;color:var(--pa);border-radius:99px;padding:5px 12px;cursor:pointer}.flt button.on{background:var(--g2);color:var(--ink)}
+.tut{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:14px;width:100%;max-width:1100px}@media(max-width:760px){.tut{grid-template-columns:1fr}}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:linear-gradient(160deg,#5b3b2099,#281a0eb3);border-radius:18px;max-width:420px;margin:0 auto}
+.tm{margin-top:8px;padding:8px;border-radius:10px}.tm.ok{background:#dcefd8;color:#1f5a32}.tm.bad{background:#f6d6cc;color:#7a2416}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid var(--go);padding:4px;text-align:center}th{background:#efe2bd;font-family:Mitr;font-weight:500}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="mr"></div><div id="tr" class="tr"></div>
+<script>
+(()=>{'use strict';
+/* ===== UTIL ===== */
+const $=s=>document.querySelector(s);
+function h(t,a,...k){const e=document.createElement(t);if(a)for(const n in a){const v=a[n];if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n==='style')e.style.cssText=v;else if(n==='checked'||n==='value'||n==='disabled')e[n]=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v);}for(const c of k.flat(9)){if(c==null||c===false)continue;e.append(c instanceof Node?c:String(c));}return e;}
+const rnd=n=>{try{const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n;}catch(e){return Math.floor(Math.random()*n);}};
+const uid=n=>{let s='';for(let i=0;i<n;i++)s+='abcdefghjkmnpqrstuvwxyz23456789'[rnd(31)];return s;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const pick=a=>a[rnd(a.length)],avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1),sdev=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)*(x-m))));};
+const enc=o=>{try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('').reverse().join('');}catch(e){return null;}};
+const dec=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(String(s).split('').reverse().join('')))));}catch(e){return null;}};
+const St={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const genCode=()=>{let s='';for(let i=0;i<5;i++)s+='ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)];return s;};
+const cleanName=s=>String(s||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+const cleanText=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
+function hashStr(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0');}
+const TG={};
+function later(fn,ms,g){g=g||'ui';const t=setTimeout(()=>{TG[g].delete(t);try{fn();}catch(e){console.error(e);toast('เกิดข้อผิดพลาด: '+e.message,1);}},ms);(TG[g]=TG[g]||new Set()).add(t);return t;}
+function clearTimers(g){if(TG[g]){TG[g].forEach(clearTimeout);TG[g].clear();}}
+const NEED=[1,2,3,4,1],NOISE={easy:.15,normal:.35,hard:.6};
+
+/* ===== SETTINGS ===== */
+const S=Object.assign({music:true,sfx:true,showNames:true,showFacts:true,diff:'normal',expert:false,giverMode:'rotate',name:'',lastRole:'guesser'},St.get('wtc_settings',{}));
+const saveS=()=>St.set('wtc_settings',S);
+const DIFFS=[['easy','ง่าย','คำใบ้ตรงไปตรงมา'],['normal','ปกติ','ใช้เหตุผลสมดุล'],['hard','ยาก','คำใบ้แยบยล คลุมเครือ']];
+const GMODES=[['rotate','สลับทุกเกม','ผลัดกันเป็นผู้ให้คำใบ้'],['random','สุ่ม','สุ่มผู้ให้คำใบ้ทุกเกม'],['fixed','คงที่','ใช้ผู้ให้คำใบ้คนเดิม']];
+
+/* ===== LABELS ===== */
+const L={
+cls:{mam:'สัตว์เลี้ยงลูกด้วยนม',bird:'นก',rep:'สัตว์เลื้อยคลาน',amp:'สัตว์สะเทินน้ำสะเทินบก',fish:'ปลา',inv:'สัตว์ไม่มีกระดูกสันหลัง'},
+ci:{mam:'🐾',bird:'🪶',rep:'🦎',amp:'🐸',fish:'🐟',inv:'🐙'},
+diet:{carn:'กินเนื้อ',herb:'กินพืช',omni:'กินทั้งพืชและสัตว์',insect:'กินแมลงเป็นหลัก'},
+di:{carn:'🥩',herb:'🌿',omni:'🍎',insect:'🐜'},
+realm:{land:'บนบก',water:'ในน้ำ',air:'กลางอากาศ'},
+hab:{savanna:'ทุ่งสะวันนา',grassland:'ทุ่งหญ้า',forest:'ป่าไม้',rainforest:'ป่าดิบชื้น',wetland:'พื้นที่ชุ่มน้ำ',mountain:'ภูเขา',polar:'เขตขั้วโลก',ocean:'มหาสมุทร',tundra:'ทุนดรา',urban:'เขตเมือง',cave:'ถ้ำ',reef:'แนวปะการัง',coast:'ชายฝั่ง',lake:'ทะเลสาบ',river:'แม่น้ำ',mangrove:'ป่าชายเลน',desert:'พื้นที่แห้งแล้ง'},
+size:{1:'จิ๋ว',2:'เล็ก',3:'กลาง',4:'ใหญ่',5:'ยักษ์'},
+cov:{fur:'ขน',feathers:'ขนนก',scales:'เกล็ด',skin:'ผิวหนังเรียบ',spines:'หนามแหลม',moist:'ผิวเปียกชื้น',soft:'ผิวนุ่มไร้กระดูก'},
+mov:{walk:'เดิน',run:'วิ่งเร็ว',swim:'ว่ายน้ำ',climb:'ปีนป่าย',fly:'บิน',hop:'กระโดด',slither:'เลื้อย',crawl:'คืบคลาน',wade:'ลุยน้ำตื้น'},
+soc:{group:'อยู่เป็นกลุ่ม',solitary:'ชอบอยู่ลำพัง'},
+act:{day:'หากินกลางวัน',night:'หากินกลางคืน/พลบค่ำ',both:'หากินได้ทั้งวันและคืน'},
+col:{orange:'สีส้ม',black:'สีดำ',white:'สีขาว',gray:'สีเทา',brown:'สีน้ำตาล',tan:'สีน้ำตาลทอง',yellow:'สีเหลือง',pink:'สีชมพู',red:'สีแดง',green:'สีเขียว',blue:'สีน้ำเงิน',purple:'สีม่วง'},
+tr:{mane:'แผงคอ',predator:'นักล่า',bigcat:'แมวใหญ่',roar:'คำรามได้',stripes:'ลายทาง',swimmer:'ว่ายน้ำเก่ง',trunk:'งวง',tusks:'งา',bigears:'หูใหญ่',intelligent:'ฉลาดมาก',giant:'ตัวมหึมา',longneck:'คอยาว',spots:'ลายจุด/แต้ม',ossicones:'ปุ่มเขาบนหัว',tall:'ตัวสูงลิ่ว',longtongue:'ลิ้นยาว',hooves:'มีกีบเท้า',blackwhite:'สีขาวดำตัดกัน',migrate:'อพยพไกล',eyepatch:'วงสีรอบตา',bamboo:'กินไผ่',white:'ขนสีขาว',marine:'ผูกพันกับทะเล',howl:'หอน',pointyears:'หูตั้งแหลม',pack:'ล่าเป็นฝูง',bushytail:'หางเป็นพวง',clever:'เจ้าเล่ห์ช่างสังเกต',mask:'ลายหน้ากาก',ringtail:'หางลายปล้อง',dexterous:'มือคล่องแคล่ว',longears:'หูยาว',burrow:'ขุดโพรง',teeth:'ฟันโดดเด่น',antlers:'เขากิ่งก้าน',spines:'หนามแหลม',rollball:'ขดตัวกลม',snout:'จมูกยื่น',tooluse:'ใช้เครื่องมือ',hands:'มือหยิบจับได้',primate:'ไพรเมต',longarms:'แขนยาว',pouch:'กระเป๋าหน้าท้อง',marsupial:'สัตว์มีกระเป๋าหน้าท้อง',strongtail:'หางหนาแข็งแรง',sleepy:'นอนเก่งมาก',bignose:'จมูกใหญ่',fluffyears:'หูฟู',slow:'เชื่องช้า',hangs:'ห้อยตัว',claws:'กรงเล็บยาว',algae:'มีสาหร่ายในขน',wings:'มีปีก',echolocation:'ใช้คลื่นเสียงสะท้อน',flymammal:'เลี้ยงลูกด้วยนมที่บินได้',blowhole:'รูหายใจบนหัว',fins:'มีครีบ',cetacean:'กลุ่มวาฬและโลมา',song:'ร้องเป็นเพลง',filter:'กรองกินอาหาร',gills:'หายใจด้วยเหงือก',electro:'รับรู้ไฟฟ้า',tentacles:'แขนหลายเส้น',camouflage:'พรางตัวเก่ง',ink:'พ่นหมึก',threehearts:'หัวใจ 3 ดวง',nobones:'ไม่มีกระดูก',flightless:'บินไม่ได้',beak:'จะงอยปาก',flippers:'ปีกเป็นครีบ',eggs:'ออกลูกเป็นไข่',bigeyes:'ตาโต',silentflight:'บินเงียบ',talons:'กรงเล็บล่าเหยื่อ',pink:'ตัวสีชมพู',longlegs:'ขายาว',onelegged:'ยืนขาเดียว',colorful:'สีสันสดใส',mimic:'เลียนเสียงได้',zygodactyl:'นิ้วเท้าหน้า 2 หลัง 2',scales:'เกล็ดแข็ง',coldblooded:'เลือดเย็น',ambush:'ซุ่มโจมตี',constrictor:'รัดเหยื่อ',nolegs:'ไม่มีขา',heatpits:'รับรู้ความร้อน',swallowwhole:'กลืนเหยื่อทั้งตัว',poison:'มีพิษ',tiny:'ตัวจิ๋ว',warningcolor:'สีเตือนภัย'}};
+const BG={savanna:['#f7dc9a','#d79a48'],jungle:['#a8d692','#2f6b3c'],grass:['#ece6a8','#93a95a'],dusk:['#f6c58f','#9c4c3c'],mountain:['#dbe8c8','#7d9b6e'],polar:['#f4fafd','#8fbcd8'],night:['#4b4a86','#17173a'],autumn:['#f4d29a','#b5652e'],meadow:['#dcefb7','#7fae5a'],forest:['#c6dda4','#4f7d47'],garden:['#e7e0b8','#8a9a5a'],outback:['#f6c98a','#c26a35'],euc:['#d8e6cd','#6d8f74'],ocean:['#a6d8f2','#2c74a8'],deep:['#4b8fc4','#0f3458'],reef:['#92e2dd','#2b7f9e'],lake:['#fbe3da','#86b9cc'],swamp:['#bdd2a2','#4c6d4f']};
+
+/* ===== ANIMAL DATABASE (30) ===== */
+const ANIMALS=[],AM={};
+function A(id,th,en,cls,fam,diet,realm,hab,size,cov,legs,mov,soc,act,tr,col,bg,where,food,note){const a={id,th,en,cls,fam,diet,realm:realm.split(' '),hab:hab.split(' '),size,cov,legs,mov:mov.split(' '),soc,act,tr:tr.split(' '),col:col.split(' '),bg,where,food,note};ANIMALS.push(a);AM[id]=a;}
+A('lion','สิงโต','Lion','mam','วงศ์เสือและแมว (Felidae)','carn','land','savanna grassland',4,'fur',4,'walk run','group','night','mane predator bigcat roar','tan brown','savanna','ทุ่งสะวันนาในแอฟริกา และป่ากีร์ในอินเดีย','ม้าลาย ควายป่า แอนทิโลป','แมวใหญ่ชนิดเดียวที่อยู่เป็นฝูง ตัวผู้มีแผงคอ ตัวเมียช่วยกันล่า และพักผ่อนวันละหลายชั่วโมง');
+A('tiger','เสือโคร่ง','Tiger','mam','วงศ์เสือและแมว (Felidae)','carn','land','forest rainforest mangrove',4,'fur',4,'walk run swim','solitary','night','stripes predator bigcat roar swimmer','orange black','jungle','ป่าดิบ ป่าชายเลน และป่าสนเขตหนาวในเอเชีย','กวาง หมูป่า วัวป่า','แมวที่ใหญ่ที่สุดในโลก ลายของแต่ละตัวไม่ซ้ำกัน ชอบอยู่ลำพังและว่ายน้ำเก่ง');
+A('elephant','ช้าง','Elephant','mam','วงศ์ช้าง (Elephantidae)','herb','land','savanna forest',5,'skin',4,'walk','group','both','trunk tusks bigears intelligent giant','gray','dusk','ทุ่งสะวันนาและป่าในแอฟริกา ป่าเขตร้อนในเอเชีย','หญ้า ใบไม้ เปลือกไม้ ผลไม้','สัตว์บกที่ใหญ่ที่สุด ใช้งวงหยิบจับและดูดน้ำ อยู่เป็นโขลงโดยมีตัวเมียอาวุโสเป็นผู้นำ');
+A('giraffe','ยีราฟ','Giraffe','mam','วงศ์ยีราฟ (Giraffidae)','herb','land','savanna',5,'fur',4,'walk run','group','day','longneck spots ossicones tall longtongue hooves','tan brown','grass','ทุ่งสะวันนาและป่าโปร่งในแอฟริกา','ใบอะเคเชียบนกิ่งสูง','สัตว์ที่สูงที่สุดในโลก ลิ้นยาวราวครึ่งเมตร มีปุ่มเขาหุ้มขนบนหัว');
+A('zebra','ม้าลาย','Zebra','mam','วงศ์ม้า (Equidae)','herb','land','savanna grassland',4,'fur',4,'walk run','group','day','stripes hooves blackwhite migrate','black white','meadow','ทุ่งหญ้าในแอฟริกาตะวันออกและตอนใต้','หญ้าเป็นหลัก','ญาติของม้า ลายขาวดำของแต่ละตัวไม่ซ้ำกัน อยู่เป็นฝูงและอพยพตามแหล่งหญ้า');
+A('panda','หมีแพนด้า','Giant Panda','mam','วงศ์หมี (Ursidae)','herb','land','forest mountain',4,'fur',4,'walk climb','solitary','both','blackwhite eyepatch bamboo','black white','mountain','ป่าไผ่บนภูเขาทางตอนกลางของจีน','ไผ่เกือบทั้งหมด','จัดอยู่ในอันดับสัตว์กินเนื้อแต่กินไผ่เป็นหลัก ใช้เวลากินวันละ 10–16 ชั่วโมง');
+A('polar','หมีขั้วโลก','Polar Bear','mam','วงศ์หมี (Ursidae)','carn','land water','polar ocean',5,'fur',4,'walk swim','solitary','both','white predator swimmer marine','white','polar','น้ำแข็งทะเลและชายฝั่งเขตอาร์กติก','แมวน้ำเป็นหลัก','สัตว์กินเนื้อบนบกที่ใหญ่ที่สุด ผิวหนังสีดำใต้ขนหนา ว่ายน้ำได้ไกลหลายสิบกิโลเมตร');
+A('wolf','หมาป่า','Wolf','mam','วงศ์สุนัข (Canidae)','carn','land','forest tundra grassland mountain',3,'fur',4,'walk run','group','both','howl pointyears pack predator','gray','dusk','ป่า ทุนดรา และภูเขาในซีกโลกเหนือ','กวาง มูส และสัตว์ขนาดกลาง','บรรพบุรุษของสุนัขบ้าน ล่าเป็นฝูงและหอนเพื่อสื่อสารกัน');
+A('fox','สุนัขจิ้งจอก','Red Fox','mam','วงศ์สุนัข (Canidae)','omni','land','forest grassland urban',2,'fur',4,'walk run','solitary','night','bushytail pointyears clever','orange white','autumn','ป่า ทุ่งหญ้า และเขตเมืองในซีกโลกเหนือ','หนู กระต่าย แมลง ผลไม้','หางเป็นพวงปลายขาว หูไวจนกระโดดตะครุบเหยื่อใต้หิมะได้');
+A('raccoon','แรคคูน','Raccoon','mam','วงศ์แรคคูน (Procyonidae)','omni','land','forest urban wetland',2,'fur',4,'walk climb','solitary','night','mask ringtail dexterous','gray black','night','ป่าและเขตเมืองในอเมริกาเหนือ','ผลไม้ ถั่ว กบ ปู ไข่','ลายดำรอบตาเหมือนหน้ากาก หางลายปล้อง ใช้อุ้งมือคลำหาอาหารได้คล่องมาก');
+A('rabbit','กระต่าย','Rabbit','mam','วงศ์กระต่าย (Leporidae)','herb','land','grassland forest',2,'fur',4,'hop run','group','night','longears burrow teeth','brown white','meadow','ทุ่งหญ้าและชายป่า','หญ้า ใบไม้ พืชผัก','หูยาว ฟันหน้างอกตลอดชีวิต กระต่ายยุโรปขุดโพรงอยู่รวมกันเป็นกลุ่ม');
+A('deer','กวาง','Deer','mam','วงศ์กวาง (Cervidae)','herb','land','forest grassland',3,'fur',4,'walk run','group','both','antlers hooves','brown','forest','ป่าไม้และทุ่งหญ้าในหลายทวีป','ใบไม้ หญ้า ยอดอ่อน ผลไม้','ตัวผู้มีเขากิ่งก้านที่ผลัดและงอกใหม่ทุกปี วิ่งเร็วและระแวดระวังภัยสูง');
+A('hedgehog','เม่นแคระ','Hedgehog','mam','วงศ์เม่นแคระ (Erinaceidae)','insect','land','forest grassland urban',1,'spines',4,'walk','solitary','night','spines rollball snout','brown','garden','ชายป่า ทุ่งหญ้า และสวนในยุโรป เอเชีย แอฟริกา','แมลง หนอน หอยทาก','หลังมีหนามแหลมนับพันเส้น ขดตัวกลมเมื่อถูกคุกคาม');
+A('chimp','ลิงชิมแปนซี','Chimpanzee','mam','วงศ์ลิงใหญ่ (Hominidae)','omni','land','rainforest forest savanna',3,'fur',4,'walk climb','group','day','tooluse hands primate intelligent','black','jungle','ป่าดิบชื้นและป่าโปร่งในแอฟริกา','ผลไม้ ใบไม้ แมลง บางครั้งล่าสัตว์เล็ก','ใช้กิ่งไม้ตกปลวกและก้อนหินทุบถั่ว อยู่เป็นชุมชนใหญ่ที่ซับซ้อน');
+A('orangutan','อุรังอุตัง','Orangutan','mam','วงศ์ลิงใหญ่ (Hominidae)','omni','land','rainforest',4,'fur',4,'climb','solitary','day','longarms hands primate intelligent','orange','jungle','ป่าดิบชื้นบนเกาะบอร์เนียวและสุมาตรา','ผลไม้เป็นหลัก ใบไม้ เปลือกไม้ แมลง','สัตว์ใหญ่ที่สุดที่ใช้ชีวิตบนต้นไม้ แขนยาวกว่าขา ทำรังนอนบนต้นไม้ทุกคืน');
+A('kangaroo','จิงโจ้','Kangaroo','mam','วงศ์จิงโจ้ (Macropodidae)','herb','land','grassland desert',4,'fur',4,'hop','group','night','pouch marsupial strongtail','brown tan','outback','ทุ่งหญ้าและพื้นที่แห้งแล้งในออสเตรเลีย','หญ้าและใบไม้','กระโดดด้วยขาหลังและใช้หางทรงตัว ลูกอ่อนเติบโตในกระเป๋าหน้าท้อง');
+A('koala','โคอาลา','Koala','mam','วงศ์โคอาลา (Phascolarctidae)','herb','land','forest',2,'fur',4,'climb','solitary','night','pouch marsupial sleepy bignose fluffyears','gray','euc','ป่ายูคาลิปตัสทางตะวันออกของออสเตรเลีย','ใบยูคาลิปตัส','นอนวันละราว 18–22 ชั่วโมง ไม่ใช่หมีแต่เป็นสัตว์มีกระเป๋าหน้าท้อง');
+A('sloth','สลอธ','Sloth','mam','อันดับสลอธ (Folivora)','herb','land','rainforest',2,'fur',4,'climb swim','solitary','both','slow hangs claws algae','brown gray','jungle','ป่าดิบชื้นในอเมริกากลางและอเมริกาใต้','ใบไม้และยอดอ่อน','ห้อยตัวบนต้นไม้เกือบตลอดชีวิต เคลื่อนที่ช้ามาก ขนมีสาหร่ายขึ้นจนดูเขียว และว่ายน้ำได้');
+A('bat','ค้างคาว','Bat','mam','อันดับค้างคาว (Chiroptera)','insect','air','cave forest',1,'fur',2,'fly','group','night','wings echolocation flymammal hangs','black brown','night','ถ้ำ ป่า และอาคาร พบเกือบทั่วโลก','แมลงเป็นส่วนใหญ่ บางชนิดกินผลไม้หรือน้ำหวาน','สัตว์เลี้ยงลูกด้วยนมกลุ่มเดียวที่บินได้จริง ปีกคือขาหน้าที่มีพังผืด หลายชนิดใช้คลื่นเสียงสะท้อน');
+A('dolphin','โลมา','Dolphin','mam','วงศ์โลมามหาสมุทร (Delphinidae)','carn','water','ocean coast',3,'skin',0,'swim','group','both','blowhole fins intelligent marine echolocation cetacean','gray','ocean','มหาสมุทรและชายฝั่งทั่วโลก','ปลาและหมึก','หายใจผ่านรูบนหัว ใช้คลื่นเสียงสะท้อนหาเหยื่อ ฉลาดและอยู่เป็นฝูง');
+A('whale','วาฬ','Whale','mam','อันดับวาฬ (Cetacea)','carn','water','ocean',5,'skin',0,'swim','solitary','both','blowhole fins giant song migrate filter marine cetacean','blue gray','deep','มหาสมุทรทั่วโลก','เคยและปลาฝูงเล็ก (วาฬบาลีน)','สัตว์เลี้ยงลูกด้วยนม ไม่ใช่ปลา หายใจด้วยปอด วาฬหลังค่อมร้องเป็นเพลงและอพยพไกลมาก');
+A('shark','ฉลาม','Shark','fish','ปลากระดูกอ่อน (Selachimorpha)','carn','water','ocean reef coast',4,'scales',0,'swim','solitary','both','fins gills predator teeth electro marine','gray white','ocean','มหาสมุทรทั่วโลก','ปลา แมวน้ำ และสัตว์ทะเลอื่น','โครงร่างเป็นกระดูกอ่อน ผลัดฟันได้ตลอดชีวิต และรับรู้สนามไฟฟ้าจากเหยื่อได้');
+A('octopus','ปลาหมึกยักษ์','Octopus','inv','ชั้นเซฟาโลพอด (Cephalopoda)','carn','water','ocean reef',3,'soft',8,'swim crawl','solitary','night','tentacles camouflage ink threehearts nobones intelligent','red purple','reef','พื้นทะเลและแนวปะการังทั่วโลก','ปู กุ้ง หอย','ไม่ใช่ปลา มีแขน 8 เส้น หัวใจ 3 ดวง เปลี่ยนสีพรางตัวได้ และพ่นหมึกหนีศัตรู');
+A('penguin','เพนกวิน','Penguin','bird','วงศ์นกเพนกวิน (Spheniscidae)','carn','land water','polar ocean coast',3,'feathers',2,'walk swim','group','day','flightless beak flippers swimmer marine eggs','black white','polar','ซีกโลกใต้ ตั้งแต่แอนตาร์กติกาถึงชายฝั่งเขตอบอุ่น','ปลา หมึก เคย','นกที่บินไม่ได้แต่ใช้ปีกที่เป็นครีบว่ายน้ำได้เร็วมาก อยู่รวมกันเป็นอาณานิคมใหญ่');
+A('owl','นกฮูก','Owl','bird','อันดับนกเค้าแมว (Strigiformes)','carn','air','forest grassland',2,'feathers',2,'fly','solitary','night','bigeyes silentflight talons beak wings predator eggs','brown','night','ป่าและทุ่งโล่งเกือบทั่วโลก','หนู สัตว์เล็ก แมลง','บินได้เงียบกริบ หมุนคอได้ราว 270 องศา ตาโตมองเห็นดีในที่มืด');
+A('flamingo','นกฟลามิงโก','Flamingo','bird','วงศ์นกฟลามิงโก (Phoenicopteridae)','omni','land air','wetland lake',3,'feathers',2,'wade fly','group','day','pink longlegs onelegged beak filter wings longneck eggs','pink','lake','ทะเลสาบน้ำเค็มและพื้นที่ชุ่มน้ำ','กุ้งเล็ก สาหร่าย','สีชมพูมาจากสารสีในอาหาร มักยืนขาเดียว และกรองอาหารด้วยจะงอยปากโค้ง');
+A('parrot','นกแก้ว','Parrot','bird','อันดับนกแก้ว (Psittaciformes)','herb','air','rainforest',2,'feathers',2,'fly climb','group','day','colorful mimic zygodactyl beak wings intelligent eggs','red blue yellow green','jungle','ป่าเขตร้อนทั่วโลก','เมล็ดพืช ผลไม้ ถั่ว','จะงอยปากงองุ้มแข็งแรง นิ้วเท้าหน้า 2 หลัง 2 และหลายชนิดเลียนเสียงได้');
+A('croc','จระเข้','Crocodile','rep','วงศ์จระเข้ (Crocodylidae)','carn','land water','river wetland mangrove',4,'scales',4,'swim walk crawl','solitary','night','scales coldblooded ambush predator teeth eggs','green','swamp','แม่น้ำ หนองบึง และปากแม่น้ำเขตร้อน','ปลา นก และสัตว์ที่ลงมากินน้ำ','ซุ่มนิ่งในน้ำให้เห็นแค่ตาและจมูก แรงกัดสูงมาก และวางไข่บนบก');
+A('python','งูหลาม','Python','rep','วงศ์งูเหลือม (Pythonidae)','carn','land','rainforest forest wetland',4,'scales',0,'slither swim climb','solitary','night','constrictor nolegs heatpits swallowwhole coldblooded ambush eggs','brown tan','forest','ป่าและพื้นที่ชุ่มน้ำในเอเชีย แอฟริกา และออสเตรเลีย','สัตว์เลี้ยงลูกด้วยนมและนก','ไม่มีพิษ ฆ่าเหยื่อด้วยการรัด กลืนเหยื่อทั้งตัว และมีหลุมรับรู้ความร้อน');
+A('frog','กบลูกศรพิษ','Poison Dart Frog','amp','วงศ์กบลูกศรพิษ (Dendrobatidae)','insect','land','rainforest',1,'moist',4,'hop climb','solitary','day','poison tiny colorful warningcolor eggs','blue black','jungle','ป่าดิบชื้นในอเมริกากลางและอเมริกาใต้','มด ปลวก แมลงเล็ก','ผิวมีพิษในธรรมชาติ สีสดใสเตือนผู้ล่า ตัวยาวเพียงราว 1.5–6 ซม.');
+
+/* ===== ORIGINAL SVG ART ===== */
+const SVGD={
+lion:'c50 52 40 #a85a1c|c50 52 33 #c4722a|c30 30 8 #e8b860|c70 30 8 #e8b860|c30 30 4 #b77a3a|c70 30 4 #b77a3a|c50 56 25 #ecbd66|e50 68 12 9 #f7dfae|e41 50 3 3.5 #2b1a0a|e59 50 3 3.5 #2b1a0a|c42 49 1 #fff|c60 49 1 #fff|p#6b3a1a M44 61 L56 61 L50 68Z|s#6b3a1a 1.6 M50 68 L50 71 M50 71 Q45 76 41 72 M50 71 Q55 76 59 72',
+tiger:'c28 27 10 #e07b1f|c72 27 10 #e07b1f|c28 27 5 #fff3e0|c72 27 5 #fff3e0|e50 55 34 31 #ee8a24|e30 66 12 9 #fff3e0|e70 66 12 9 #fff3e0|e50 70 13 12 #fff3e0|s#1e1410 3 M50 25 L50 36 M42 27 L44 36 M58 27 L56 36 M18 46 L32 50 M82 46 L68 50 M17 57 L30 58 M83 57 L70 58 M22 68 L31 66 M78 68 L69 66|e40 49 4 4.5 #e9e2a0|e60 49 4 4.5 #e9e2a0|e40 49 1.6 3.5 #111|e60 49 1.6 3.5 #111|p#d0605a M45 60 L55 60 L50 66Z|s#1e1410 1.5 M50 66 L50 70 M50 70 Q46 74 42 71 M50 70 Q54 74 58 71',
+elephant:'e21 46 19 27 #8f969d|e79 46 19 27 #8f969d|e23 46 12 18 #c9a4a4|e77 46 12 18 #c9a4a4|e50 42 22 25 #a3a9b0|p#a3a9b0 M41 54 Q38 80 47 92 Q55 96 60 89 Q52 86 51 76 Q52 66 59 54Z|s#7f868d 1.2 M44 72 L50 71 M45 79 L51 78 M48 86 L54 85|p#fffbea M40 62 Q30 72 31 82 Q37 72 44 66Z|p#fffbea M60 62 Q70 72 69 82 Q63 72 56 66Z|e41 40 2.4 3 #222|e59 40 2.4 3 #222',
+giraffe:'s#a5602a 2 M30 54 Q24 62 26 74|r32 66 5 28 2 #e8b04f|r42 66 5 28 2 #d89a3f|r58 66 5 28 2 #e8b04f|r65 66 5 28 2 #d89a3f|r28 52 42 22 10 #e8b04f|p#e8b04f M58 58 L64 18 L73 18 L70 60Z|e75 17 12 7 #e8b04f|e84 20 5 4 #f3cf86|s#8a5a2a 2.2 M70 12 L68 4 M76 11 L77 3|c68 4 2.3 #6b4220|c77 3 2.3 #6b4220|c76 15 1.8 #222|c38 58 3.5 #a5602a|c50 56 4 #a5602a|c61 60 3.5 #a5602a|c44 66 3 #a5602a|c56 67 3 #a5602a|c66 44 2.6 #a5602a|c68 32 2.3 #a5602a|c64 52 2.4 #a5602a',
+zebra:'s#1d1d1d 2 M16 52 L10 66|r22 62 6 28 3 #fafafa|r32 64 6 26 3 #fafafa|r52 64 6 26 3 #fafafa|r60 62 6 28 3 #fafafa|r22 88 6 4 1 #222|r32 88 6 4 1 #222|r52 88 6 4 1 #222|r60 88 6 4 1 #222|e42 56 26 15 #fafafa|p#fafafa M58 48 L74 28 L84 30 L90 42 L86 48 L76 42 L66 60Z|e88 44 5 5 #3a3a3a|s#1d1d1d 3 M28 44 L30 68 M37 42 L38 70 M46 41 L46 70 M55 43 L54 68 M64 48 L72 40 M66 54 L76 46|s#1d1d1d 2.5 M22 74 L28 74 M22 81 L28 81 M60 74 L66 74 M60 81 L66 81|s#1d1d1d 4 M64 46 L76 28|p#fafafa M74 30 L72 20 L78 28Z|c80 34 1.6 #111',
+panda:'r4 40 7 60 3 #6aa03a|s#3f6b25 1.5 M4 58 L11 58 M4 78 L11 78|p#7fb34a M11 50 Q22 42 26 50 Q18 52 11 50Z|c26 26 11 #1d1d1d|c74 26 11 #1d1d1d|c50 54 34 #fbfbf7|e37 50 9 11 #1d1d1d|e63 50 9 11 #1d1d1d|c38 49 3.2 #fff|c62 49 3.2 #fff|c38 49 1.6 #111|c62 49 1.6 #111|e50 64 5.5 3.8 #1d1d1d|s#1d1d1d 1.6 M50 67 L50 70 M50 70 Q45 75 41 72 M50 70 Q55 75 59 72',
+polar:'p#e8f4fb M0 78 L100 74 L100 100 L0 100Z|s#b9d6e6 1.5 M8 86 L40 84 M56 90 L90 88|r22 62 10 18 5 #fbfbf4|r34 64 9 16 5 #e6e6da|r52 62 10 18 5 #fbfbf4|r62 64 9 16 5 #e6e6da|e44 56 28 18 #fbfbf4|e74 46 14 11 #fbfbf4|e86 49 7 5 #fbfbf4|c69 36 4 #fbfbf4|c69 36 2 #d9d9cc|c92 48 2.2 #222|c79 43 1.6 #222|s#d6dccf 1.5 M30 50 Q44 44 60 48',
+wolf:'p#6f7983 M18 8 L36 34 L26 40Z|p#6f7983 M82 8 L64 34 L74 40Z|p#b0a090 M22 14 L32 32 L27 35Z|p#b0a090 M78 14 L68 32 L73 35Z|p#838d97 M20 36 Q50 16 80 36 L74 62 Q50 92 26 62Z|p#dcdcd6 M36 56 Q50 48 64 56 L58 80 Q50 88 42 80Z|p#dcdcd6 M24 52 L34 60 L28 66Z|p#dcdcd6 M76 52 L66 60 L72 66Z|e40 46 4.5 2.6 #f2c230|e60 46 4.5 2.6 #f2c230|e40 46 1.3 2.4 #111|e60 46 1.3 2.4 #111|e50 72 5 3.6 #1a1a1a|s#1a1a1a 1.4 M50 76 L50 80',
+fox:'p#d9601a M30 90 Q6 84 10 62 Q14 48 26 56 Q22 72 40 82Z|e17 57 8 6 #fff3e6|e52 70 18 22 #e06a1e|e52 76 9 15 #fff3e6|p#e06a1e M30 16 L42 30 L58 30 L70 16 L68 40 L52 56 L48 56 L32 40Z|p#1d1d1d M30 16 L35 24 L38 22Z|p#1d1d1d M70 16 L65 24 L62 22Z|p#fff3e6 M34 40 L48 56 L52 56 L66 40 L58 44 L50 46 L42 44Z|e42 37 2.4 2 #1d1d1d|e58 37 2.4 2 #1d1d1d|c50 54 2.6 #1d1d1d|r40 88 8 5 2 #1d1d1d|r54 88 8 5 2 #1d1d1d',
+raccoon:'c27 28 10 #7a7a7a|c73 28 10 #7a7a7a|c27 28 5 #e0e0e0|c73 28 5 #e0e0e0|e50 56 33 27 #8e8e8e|p#f2f2f2 M22 46 Q50 34 78 46 Q50 42 22 46Z|p#1d1d1d M18 54 Q34 42 50 54 Q66 42 82 54 Q70 66 50 60 Q30 66 18 54Z|c38 53 3.4 #f2f2f2|c62 53 3.4 #f2f2f2|c38 53 1.8 #111|c62 53 1.8 #111|p#f2f2f2 M36 64 Q50 56 64 64 Q58 82 50 82 Q42 82 36 64Z|e50 68 4.5 3.2 #1d1d1d|s#1d1d1d 1.3 M50 71 L50 76',
+rabbit:'e58 90 22 4 #6d8f45|e46 70 24 19 #b88c62|e40 76 12 12 #a87c52|c70 52 14 #b88c62|p#b88c62 M62 42 Q54 8 61 6 Q69 9 70 42Z|p#b88c62 M71 42 Q74 6 82 9 Q87 15 78 44Z|p#f0b6b6 M63 38 Q58 15 61 12 Q65 15 67 38Z|p#f0b6b6 M73 40 Q76 14 80 14 Q81 20 76 40Z|c76 50 2.4 #222|c77 49 .8 #fff|e84 57 2.2 1.6 #d97a7a|s#7a5a3a .8 M84 59 L92 58 M84 60 L91 62|e60 86 9 4 #a87c52|c23 66 7 #fdfdfd',
+deer:'p#a86b38 M40 70 L36 100 L64 100 L60 70Z|s#8a6a3a 3 M38 30 L28 10 M31 18 L19 15 M29 12 L31 3 M62 30 L72 10 M69 18 L81 15 M71 12 L69 3|e28 38 10 5 #a86b38|e72 38 10 5 #a86b38|e28 38 6 2.6 #f0d4b8|e72 38 6 2.6 #f0d4b8|p#b87840 M34 32 Q50 24 66 32 L60 74 Q50 84 40 74Z|e50 74 9 7 #f3e2cc|e50 72 4.6 3 #222|e41 46 2.8 3.2 #222|e59 46 2.8 3.2 #222|c42 45 .9 #fff|c60 45 .9 #fff|p#f3e2cc M46 30 Q50 40 54 30Z',
+hedgehog:'e50 82 40 4 #6d8f45|r30 74 6 8 3 #c9a479|r60 74 6 8 3 #c9a479|p#5c3d22 M14 76 L16 62 L22 66 L22 50 L30 58 L33 42 L40 54 L45 38 L50 52 L56 38 L60 52 L66 42 L68 56 L75 50 L74 62 L80 60 L78 76Z|s#8a6a44 1.2 M24 70 L22 62 M34 66 L32 54 M46 62 L45 48 M58 62 L58 48 M68 66 L70 56|p#e3c79c M70 60 Q86 60 94 74 Q86 80 70 78Z|c94 74 2.6 #222|c81 67 2 #222',
+chimp:'c20 48 10 #3b2a1e|c80 48 10 #3b2a1e|c20 48 6 #d9b08c|c80 48 6 #d9b08c|c50 48 31 #3b2a1e|p#d9b08c M29 46 Q31 30 50 37 Q69 30 71 46 Q76 64 64 76 Q50 86 36 76 Q24 64 29 46Z|s#3b2a1e 2.4 M35 40 Q50 33 65 40|c41 47 3.2 #2a1a10|c59 47 3.2 #2a1a10|c42 46 1 #fff|c60 46 1 #fff|e46 60 1.8 1.2 #2a1a10|e54 60 1.8 1.2 #2a1a10|s#6a4632 2 M38 70 Q50 76 62 70',
+orangutan:'r0 8 100 7 3 #6b4a2a|p#5a8f3a M80 8 Q92 0 98 10 Q90 14 80 8Z|s#c4561e 8 M30 14 Q24 40 38 56 M70 14 Q76 40 62 56|e50 66 19 24 #c4561e|s#9e3e14 1.5 M40 58 L38 76 M50 56 L50 80 M60 58 L62 76|c50 40 14 #c4561e|e50 43 10 11 #e3a47a|c45 40 2 #222|c55 40 2 #222|e48 46 1 .8 #6a3a22|e52 46 1 .8 #6a3a22|s#6a3a22 1.4 M44 50 Q50 53 56 50',
+kangaroo:'s#c4844a 7 M46 76 Q30 88 10 92|e52 60 15 22 #c4844a|e58 66 7 9 #e0b07e|p#c4844a M44 72 L36 92 L60 94 L58 88 L48 86 L56 74Z|c62 30 9 #c4844a|e71 33 7 5 #c4844a|c77 32 1.6 #222|p#c4844a M58 24 L54 10 L62 21Z|p#c4844a M64 23 L66 9 L69 22Z|p#e0a98a M58 21 L56 14 L60 20Z|c64 29 1.6 #222|s#c4844a 3.5 M62 48 L72 56 M60 52 L70 60|c62 58 3.5 #b87840|c63 57 .8 #222',
+koala:'r74 0 20 100 4 #8a6a48|e50 84 24 18 #a2a8af|e50 86 14 12 #e8e8e8|c22 32 16 #8f969d|c78 32 16 #8f969d|c22 32 10 #eeeeee|c78 32 10 #eeeeee|c50 54 27 #a2a8af|e50 58 7.5 11 #2e2e2e|c37 48 2.8 #1d1d1d|c63 48 2.8 #1d1d1d|c38 47 .9 #fff|c64 47 .9 #fff|p#5a8f3a M80 70 Q94 62 99 72 Q90 78 80 70Z',
+sloth:'r0 14 100 7 3 #6b4a2a|p#5a8f3a M8 14 Q14 2 24 8 Q16 14 8 14Z|s#8c7a5e 7 M30 18 Q30 46 42 58 M70 18 Q70 46 58 58|s#ece2c4 1.6 M27 16 L28 23 M31 16 L31 23 M73 16 L72 23 M69 16 L69 23|e50 66 19 17 #8c7a5e|k#7aa05a 1.4 3,4 M36 72 Q50 80 64 72|c50 60 14 #a5926f|e50 62 10 9 #efe4cb|p#4e3c28 M38 58 Q44 53 48 61 Q43 65 38 58Z|p#4e3c28 M62 58 Q56 53 52 61 Q57 65 62 58Z|c44 59 1.5 #111|c56 59 1.5 #111|e50 65 2.4 1.6 #3a2a1a|s#3a2a1a 1.2 M45 69 Q50 72 55 69',
+bat:'c80 16 9 #f6eec0|p#2f2636 M50 48 Q34 28 6 34 Q12 42 10 52 Q18 47 23 56 Q28 49 35 60 Q42 53 50 62Z|p#2f2636 M50 48 Q66 28 94 34 Q88 42 90 52 Q82 47 77 56 Q72 49 65 60 Q58 53 50 62Z|s#5a4a64 1 M48 50 L12 38 M48 52 L22 54 M52 50 L88 38 M52 52 L78 54|e50 55 8 11 #4a3a52|c50 40 8 #4a3a52|p#4a3a52 M44 36 L42 25 L49 33Z|p#4a3a52 M56 36 L58 25 L51 33Z|c47 40 1.4 #ffd166|c53 40 1.4 #ffd166|p#fff M48 45 L49 47 L50 45Z|p#fff M50 45 L51 47 L52 45Z',
+dolphin:'p#7d93a8 M48 34 L42 20 L58 31Z|p#7d93a8 M12 72 Q20 38 58 30 Q78 27 88 35 L96 38 L88 42 Q74 38 60 44 Q52 50 50 56 L44 52 Q34 60 26 76Z|p#d9e4ec M30 66 Q40 50 60 44 Q74 40 88 42 Q74 46 60 50 Q44 56 34 70Z|c80 35 1.6 #111|p#3a87c0 M0 70 Q12 66 25 70 Q38 74 50 70 Q62 66 75 70 Q88 74 100 70 L100 100 L0 100Z|s#cfeaf8 1.5 M10 80 Q18 78 26 80 M60 86 Q70 84 80 86|c22 62 2 #fff|c16 58 1.5 #fff',
+whale:'c20 24 2 #cfe8f8|c26 16 1.4 #cfe8f8|p#34506e M10 54 Q24 34 58 34 Q88 36 94 52 Q88 66 58 66 Q32 68 20 60 L6 72 L4 62 L10 58 L2 48 L8 46Z|p#a9bdcd M40 62 Q60 68 86 58 Q76 66 58 66 Q46 66 40 62Z|s#7f95a8 1 M50 64 L78 59 M52 66 L74 62|c82 50 1.8 #0b1c2e|p#34506e M56 62 L50 76 L64 64Z|s#e8f6ff 2 M60 33 Q56 22 48 18 M60 33 Q62 20 70 16 M60 33 L60 20',
+shark:'p#7a8a99 M6 50 Q30 36 60 38 L68 20 L76 40 Q92 44 97 52 Q88 60 60 62 Q36 64 16 56 L4 70 L8 52 L2 34Z|p#eef2f4 M22 56 Q50 64 94 54 Q82 62 60 63 Q38 64 22 56Z|p#6a7a88 M48 60 L40 74 L58 61Z|s#4a5a68 1.4 M72 46 L70 54 M76 46 L74 54 M80 46 L78 54|c87 47 2 #111|p#fff M84 55 L86 58 L88 55 L90 57 L92 54Z',
+octopus:'s#a8403c 5 M37 52 Q26 74 34 86 M63 52 Q76 74 68 86 M45 57 Q40 76 32 90|s#c84b47 6 M33 50 Q18 66 26 82 Q30 88 22 92 M41 56 Q34 74 42 88 M50 58 Q50 78 56 92 M59 56 Q68 74 62 88 M67 50 Q84 64 76 82 Q72 90 80 92|e50 34 22 24 #d45a54|c37 54 3 #f0a09a|c64 54 3 #f0a09a|c27 80 2 #f0a09a|c43 84 2 #f0a09a|c63 84 2 #f0a09a|e41 38 5 6 #fff8e8|e59 38 5 6 #fff8e8|e41 39 2.5 3.5 #111|e59 39 2.5 3.5 #111|c46 20 3 #e8847e|c56 16 2 #e8847e|s#8f2f2c 1.4 M46 47 Q50 50 54 47',
+penguin:'p#dff0f8 M0 86 L100 84 L100 100 L0 100Z|p#1f1f2a M28 48 Q14 66 22 80 Q28 66 34 56Z|p#1f1f2a M72 48 Q86 66 78 80 Q72 66 66 56Z|e50 58 22 34 #1f1f2a|e50 64 15 26 #fbfbf8|c50 26 14 #1f1f2a|e40 34 4 6 #f6c445|e60 34 4 6 #f6c445|c44 24 2.8 #fff|c56 24 2.8 #fff|c44 24 1.4 #111|c56 24 1.4 #111|p#f2a33a M45 30 L55 30 L50 38Z|e42 92 7 3 #f2a33a|e58 92 7 3 #f2a33a',
+owl:'c16 14 1.2 #fff|c88 22 1.2 #fff|r6 84 88 6 3 #6b4a2a|e50 58 24 28 #8a6a46|p#8a6a46 M30 34 L26 16 L42 30Z|p#8a6a46 M70 34 L74 16 L58 30Z|e50 68 15 17 #d9c39a|s#6a4e32 1.3 M40 64 L44 67 L48 64 M52 64 L56 67 L60 64 M42 72 L46 75 L50 72 M54 72 L58 75 L62 72|c39 42 11 #e8d4ad|c61 42 11 #e8d4ad|c39 42 7 #f6b92e|c61 42 7 #f6b92e|c39 42 3.6 #111|c61 42 3.6 #111|c40 40 1.1 #fff|c62 40 1.1 #fff|p#c78a2c M46 49 L54 49 L50 58Z|s#c78a2c 2 M42 84 L40 88 M46 84 L46 88 M54 84 L54 88 M58 84 L60 88',
+flamingo:'e46 93 22 3 #ffffff|s#e2708e 2 M44 54 L44 92 M48 54 L48 72 L38 64 L44 58|e42 44 19 11 #f48fac|p#e26c8f M24 42 Q38 34 56 44 Q40 54 24 48Z|s#f48fac 5 M56 42 Q70 34 64 20 Q58 8 68 8|c70 10 5 #f48fac|p#fff M73 8 Q80 10 80 14 L74 13Z|p#222 M78 12 Q82 16 76 22 L74 14Z|c69 8 1.2 #222',
+parrot:'r6 74 88 6 3 #6b4a2a|p#5a8f3a M80 74 Q92 64 98 74 Q90 80 80 74Z|p#2e6bd1 M44 66 L34 98 L46 98 L52 68Z|p#f2c230 M48 66 L44 96 L50 96 L54 68Z|e52 54 14 19 #d8312a|c56 32 12 #d8312a|p#f2c230 M42 46 Q34 62 44 74 L54 60Z|p#2e6bd1 M42 58 Q38 72 46 80 L52 68Z|e61 33 6.5 6.5 #f8efe8|c61 32 1.8 #111|p#efe9df M66 26 Q78 28 74 42 Q70 36 64 36Z|p#2a2a2a M66 34 Q72 38 72 42 Q68 40 64 37Z|s#555 2 M48 72 L46 78 M56 72 L58 78',
+croc:'p#4f6d3a M4 58 Q18 48 46 48 L72 50 L96 54 Q98 58 96 60 L72 62 Q40 68 4 62Z|p#3d5a2c M14 50 L18 43 L22 50 L26 43 L30 50 L34 43 L38 50 L42 44 L46 50Z|p#f2f2e6 M74 58 L76 61 L78 58 L80 61 L82 58 L84 61 L86 58 L88 60 L90 58Z|e66 47 5 4 #4f6d3a|c66 46 2.2 #f2c230|e66 46 .7 2 #111|c93 54 1 #222|p#5d8a6a M0 62 Q25 58 50 62 Q75 66 100 60 L100 100 L0 100Z|s#9ec0a0 1.2 M10 72 Q20 70 30 72 M50 78 Q62 76 74 78 M20 88 Q32 86 44 88',
+python:'r0 22 100 6 3 #6b4a2a|p#5a8f3a M6 22 Q14 10 24 16 Q16 22 6 22Z|s#a5803e 11 M20 84 Q20 72 50 72 Q80 72 80 84 Q80 94 50 94 Q24 94 26 84 Q28 78 50 78 Q68 78 66 64 Q62 52 66 44|k#5e4220 6 6,7 M20 84 Q20 72 50 72 Q80 72 80 84 Q80 94 50 94 Q24 94 26 84 Q28 78 50 78 Q68 78 66 64 Q62 52 66 44|e70 40 11 7 #a5803e|p#5e4220 M62 36 Q70 32 78 38 Q70 38 62 36Z|c74 38 1.8 #f2c230|c74 38 .7 #111|s#c0392b 1.2 M81 42 L87 44 M87 44 L90 42 M87 44 L90 46',
+frog:'p#3f8a3c M0 84 Q20 74 40 82 Q60 90 80 80 Q92 76 100 80 L100 100 L0 100Z|e28 74 12 6 #1f4fd1|e72 74 12 6 #1f4fd1|e50 62 26 18 #2e6bd1|e50 56 20 12 #3d82e6|c36 44 9 #2e6bd1|c64 44 9 #2e6bd1|c36 43 5.5 #111|c64 43 5.5 #111|c37.5 41.5 1.6 #fff|c65.5 41.5 1.6 #fff|e40 64 5 4 #111|e60 66 4 3 #111|e50 72 4 3 #111|e30 60 3 3 #111|e70 58 3.5 2.5 #111|s#111 1.6 M42 54 Q50 58 58 54'};
+const SVGC={};
+function svgArt(id){if(SVGC[id])return SVGC[id];let o='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';(SVGD[id]||'').split('|').forEach(g=>{const t=g[0],a=g.slice(1).trim().split(/\s+/);
+if(t==='c')o+=`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${a[3]}"/>`;
+else if(t==='e')o+=`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}" fill="${a[4]}"/>`;
+else if(t==='r')o+=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${a[4]}" fill="${a[5]}"/>`;
+else if(t==='p')o+=`<path fill="${a[0]}" d="${a.slice(1).join(' ')}"/>`;
+else if(t==='s')o+=`<path fill="none" stroke="${a[0]}" stroke-width="${a[1]}" stroke-linecap="round" stroke-linejoin="round" d="${a.slice(2).join(' ')}"/>`;
+else if(t==='k')o+=`<path fill="none" stroke="${a[0]}" stroke-width="${a[1]}" stroke-dasharray="${a[2]}" d="${a.slice(3).join(' ')}"/>`;});
+return SVGC[id]=o+'</svg>';}
+const bgOf=id=>{const b=BG[AM[id].bg]||BG.meadow;return `background:radial-gradient(circle at 50% 35%,${b[0]},${b[1]})`;};
+
+/* ===== KNOWLEDGE ENGINE ===== */
+const W={cls:3,diet:2,realm:2,hab:1.1,size:1.2,cov:1.4,legs:1,mov:1,soc:.6,act:.6,tr:1.6,col:.7};
+function feats(a){const f=new Map(),ad=(k,v)=>f.set(k+':'+v,W[k]);ad('cls',a.cls);ad('diet',a.diet);a.realm.forEach(v=>ad('realm',v));a.hab.forEach(v=>ad('hab',v));ad('size',a.size);ad('cov',a.cov);ad('legs',a.legs);a.mov.forEach(v=>ad('mov',v));ad('soc',a.soc);ad('act',a.act);a.tr.forEach(v=>ad('tr',v));a.col.forEach(v=>ad('col',v));return f;}
+const FE={};ANIMALS.forEach(a=>FE[a.id]=feats(a));
+function simf(a,b){const fa=FE[a.id],fb=FE[b.id];let sh=0,un=0;new Set([...fa.keys(),...fb.keys()]).forEach(k=>{const w=fa.get(k)||fb.get(k);if(fa.has(k)&&fb.has(k))sh+=w;un+=w;});if(Math.abs(a.size-b.size)===1)sh+=.5;return sh/un;}
+const SIM={};ANIMALS.forEach(a=>{SIM[a.id]={};ANIMALS.forEach(b=>SIM[a.id][b.id]=simf(a,b));});
+function fl(k){const i=k.indexOf(':'),t=k.slice(0,i),v=k.slice(i+1);switch(t){case'cls':return L.cls[v];case'diet':return L.diet[v];case'realm':return'อยู่'+L.realm[v];case'hab':return'พบใน'+L.hab[v];case'size':return'ขนาด'+L.size[v];case'cov':return'ปกคลุมด้วย'+L.cov[v];case'legs':return v==='0'?'ไม่มีขา':v==='8'?'มีแขน 8 เส้น':v==='2'?'มี 2 ขา':'มีขา 4 ข้าง';case'mov':return'เคลื่อนที่ด้วยการ'+L.mov[v];case'soc':return L.soc[v];case'act':return L.act[v];case'tr':return L.tr[v];case'col':return L.col[v];}return k;}
+function relLists(s,c){const fs=FE[s],fc=FE[c],srt=a=>a.sort((x,y)=>fc.get(y)-fc.get(x)).slice(0,4).map(fl);return{sh:srt([...fc.keys()].filter(k=>fs.has(k))),df:srt([...fc.keys()].filter(k=>!fs.has(k)))};}
+function relText(s,c,o){const r=relLists(s,c),a=AM[c].th,b=AM[s].th;if(o==='v')return r.sh.length?`${b}กับ${a}มีจุดร่วม: ${r.sh.join(' · ')}`:`${a}เชื่อมโยงกับ${b}แบบหลวม ๆ`;return r.df.length?`${a}มีลักษณะที่${b}ไม่มี: ${r.df.join(' · ')}`:`${b}แตกต่างจาก${a}`;}
+function scoreC(c,clues){const sc={};c.forEach(x=>sc[x]=0);clues.forEach(cl=>{const v=c.map(x=>SIM[x][cl.id]),m=avg(v),sd=Math.max(sdev(v),.04);c.forEach((x,j)=>sc[x]+=(cl.o==='v'?1:-1)*(v[j]-m)/sd);});return sc;}
+/* AI guessers see only the candidates + clue history, never the secret */
+function aiElim(c,clues,need,noise){const sc=scoreC(c,clues);return c.map(x=>({x,v:sc[x]+gauss()*noise*2})).sort((a,b)=>a.v-b.v).slice(0,need).map(o=>o.x);}
+/* AI clue giver legitimately knows the secret */
+function aiPickClue(hand,sec,c,clues,need,lv){const o=[];hand.forEach(id=>['v','h'].forEach(or=>{const sc=scoreC(c,clues.concat([{id,o:or}])),v=Object.values(sc),m=avg(v),sd=sdev(v)||1,z=(sc[sec]-m)/sd,below=c.filter(x=>x!==sec&&sc[x]<sc[sec]).length;o.push({id,o:or,z,below,val:z+(below>=need?1:-3)});}));o.sort((a,b)=>b.val-a.val);
+if(lv==='easy')return o[0];if(lv==='normal')return Math.random()<.75?o[0]:o[1];const g=o.filter(x=>x.val>=o[0].val-.9&&x.below>=need);return pick(g.length?g:o);}
+function interp(cid,c){const f=FE[cid],n=c.length,out=[];f.forEach((w,k)=>{const k2=c.filter(x=>FE[x].has(k)).length;if(k2>0&&k2<n)out.push([w*Math.min(k2,n-k2)/n+w*.3,k]);});out.sort((a,b)=>b[0]-a[0]);return out.slice(0,2).map(x=>fl(x[1]));}
+
+/* ===== AUDIO ===== */
+const AU={ctx:null,m:null,iv:null,st:0,
+init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.m=this.ctx.createGain();this.m.gain.value=.6;this.m.connect(this.ctx.destination);}catch(e){this.ctx=null;}},
+tone(f,d,ty,vo,de,at){const c=this.ctx;if(!c)return;try{const t=c.currentTime+(de||0),o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vo||.2,t+(at||.01));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.05);}catch(e){}},
+sfx(n){if(!S.sfx||!this.ctx)return;const T=(...a)=>this.tone(...a);
+({click:()=>T(660,.08,'triangle',.12),place:()=>{T(300,.12,'triangle',.18);T(450,.15,'triangle',.14,.06);},rotate:()=>{T(500,.1,'sine',.15);T(380,.18,'sine',.12,.08);T(300,.2,'triangle',.1,.2);},elim:()=>{T(220,.25,'sawtooth',.08);T(160,.3,'triangle',.15,.05);},deal:()=>{for(let i=0;i<8;i++)T(800+i*40,.05,'triangle',.06,i*.07);},safe:()=>[523,659,784].forEach((f,i)=>T(f,.25,'sine',.15,i*.09)),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>T(f,.35,'triangle',.16,i*.13)),lose:()=>[392,330,262,196].forEach((f,i)=>T(f,.45,'sawtooth',.07,i*.2)),err:()=>T(180,.2,'square',.07)}[n]||(()=>{}))();},
+sync(){if(!this.ctx)return;if(S.music&&!this.iv)this.iv=setInterval(()=>this.tick(),650);else if(!S.music&&this.iv){clearInterval(this.iv);this.iv=null;}},
+tick(){if(!this.ctx||this.ctx.state!=='running')return;const ch=[[220,277,330],[196,247,294],[175,220,262],[196,247,330]][Math.floor(this.st/8)%4];if(this.st%8===0)ch.forEach(f=>this.tone(f,5,'sine',.03,0,1.2));if(Math.random()<.35)this.tone(pick([440,494,587,659,740,880]),.6,'triangle',.025);if(Math.random()<.06){const b=1800+Math.random()*900;this.tone(b,.08,'sine',.02);this.tone(b*1.2,.08,'sine',.02,.1);}this.st++;}};
+document.addEventListener('pointerdown',()=>{AU.init();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});AU.sync();},true);
+
+/* ===== UI HELPERS ===== */
+const APP=$('#app');
+function toast(m,e){const t=h('div',{class:'toast'+(e?' e':'')},m);$('#tr').append(t);if(e)AU.sfx('err');setTimeout(()=>{t.classList.add('o');setTimeout(()=>t.remove(),400);},e?4200:2600);}
+function openModal(c,cls){closeModal();const b=h('div',{class:'bk'},h('div',{class:'modal '+(cls||'')},h('button',{class:'mx',onclick:closeModal,'aria-label':'ปิด'},'✕'),c));b.addEventListener('click',e=>{if(e.target===b)closeModal();});$('#mr').append(b);}
+function closeModal(){$('#mr').innerHTML='';}
+function ask(t,fn){openModal(h('div',{style:'text-align:center'},h('h3',null,t),h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn red',onclick:()=>{closeModal();fn();}},'ยืนยัน'),h('button',{class:'btn gh',onclick:closeModal},'ยกเลิก'))));}
+function banner(t,s){const b=h('div',{class:'ban'},h('b',null,t),s);document.body.append(b);setTimeout(()=>b.remove(),2900);}
+function confetti(){const c=h('div',{class:'cf'});for(let i=0;i<80;i++)c.append(h('i',{style:`left:${Math.random()*100}%;background:${pick(['#ecd083','#2f7a45','#b2412c','#6f9a55','#f48fac','#3d82e6'])};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`}));document.body.append(c);setTimeout(()=>c.remove(),5500);}
+function hdr(t,back){return h('div',{class:'hdr'},h('button',{class:'btn sm gh',onclick:back||(()=>go('menu'))},'← กลับ'),h('h2',null,t));}
+const needTable=()=>h('table',null,h('tr',null,h('th',null,'รอบ'),NEED.map((_,i)=>h('th',null,i+1))),h('tr',null,h('th',null,'ตัดออก'),NEED.map(n=>h('td',null,n+' ตัว'))));
+function nm(id,grid){if(S.showNames)return AM[id].th;const i=grid?grid.indexOf(id):-1;return i>=0?'ช่อง '+(i+1):'การ์ด';}
+function card(id,o){o=o||{};const a=AM[id],sn=o.names!=null?o.names:S.showNames,sf=o.facts!=null?o.facts:S.showFacts;
+const e=h('div',{class:'ac'+(o.mini?' mi':'')+(o.cls?' '+o.cls:''),style:o.style});const art=h('div',{class:'art',style:bgOf(id)});art.innerHTML=svgArt(id);e.append(art);
+if(!o.mini&&sf){e.append(h('div',{class:'tg'},L.ci[a.cls]+L.di[a.diet]));if(o.info!==false)e.append(h('button',{class:'inf',title:'ข้อมูลสัตว์',onclick:ev=>{ev.stopPropagation();showDetail(id);}},'i'));}
+e.append(h('div',{class:'nm'},sn?[h('b',null,a.th),o.mini?null:h('small',null,a.en)]:h('b',{style:'color:#b89a5a'},'❖')));
+if(o.onclick){e.classList.add('ck');e.addEventListener('click',o.onclick);}return e;}
+function showDetail(id){const a=AM[id],art=h('div',{class:'dart',style:bgOf(id)});art.innerHTML=svgArt(id);const sec=(t,v)=>h('p',null,h('b',{class:'ff'},t+' '),v);
+openModal(h('div',{class:'det'},art,h('div',null,h('h2',{style:'margin:0;color:#5b3b20'},a.th),h('div',{class:'mu'},a.en),h('div',{class:'ff',style:'color:#2f7a45'},L.ci[a.cls]+' '+L.cls[a.cls]+' · '+a.fam),sec('🌍 ถิ่นที่อยู่:',a.where),sec('🍽️ อาหาร:',L.diet[a.diet]+' — '+a.food),sec('✨ ลักษณะเด่น:',a.note),
+h('div',{class:'chips'},h('span',{class:'chip'},'ขนาด'+L.size[a.size]),h('span',{class:'chip'},'ปกคลุมด้วย'+L.cov[a.cov]),h('span',{class:'chip'},fl('legs:'+a.legs)),h('span',{class:'chip'},L.soc[a.soc]),h('span',{class:'chip'},L.act[a.act]),a.mov.map(m=>h('span',{class:'chip'},L.mov[m])),a.tr.map(t=>h('span',{class:'chip t'},L.tr[t]))))),'w');}
+function showRules(){openModal(h('div',null,h('h2',null,'📜 กติกา'),h('p',null,'ทุกคนอยู่ทีมเดียวกัน ผู้ให้คำใบ้ 1 คนรู้ว่าสัตว์ลับคือตัวไหนในสัตว์ 12 ตัว (ตาราง 4×3)'),h('p',null,'แต่ละรอบ ผู้ให้คำใบ้วางการ์ดจากมือ 1 ใบ (มือมี 5 ใบเสมอ จั่วเติมทุกครั้ง):'),h('ul',null,h('li',null,'แนวตั้ง ▮ = สัตว์ลับมีบางอย่าง "คล้าย" ตัวนี้'),h('li',null,'แนวนอน ▬ = สัตว์ลับ "แตกต่าง" จากตัวนี้')),h('p',null,'ผู้ให้คำใบ้ห้ามพูด พิมพ์ ส่งอีโมจิ ชี้ หรือทำท่าทาง คำใบ้ตีความได้หลายแบบ ต้องช่วยกันคิด'),h('p',null,'จากนั้นผู้ทายตัดสัตว์ที่ "ไม่ใช่" ออกให้ครบจำนวนพอดี:'),needTable(),h('p',null,'💥 ตัดโดนสัตว์ลับ = แพ้ทันที · 🏆 ผ่านครบ 5 รอบโดยเหลือสัตว์ลับตัวเดียว = ชนะ!')));}
+function seg(opts,key,after){const w=h('div',{class:'seg'});const draw=()=>{w.innerHTML='';opts.forEach(([k,t,d])=>w.append(h('div',{class:'ch'+(S[key]===k?' on':''),onclick:()=>{S[key]=k;saveS();draw();after&&after();}},h('b',null,t),h('span',{class:'mu'},d))));};draw();return w;}
+const sw=(k,t,cb)=>h('label',{class:'sw'},h('span',null,t),h('input',{type:'checkbox',checked:S[k],onchange:e=>{S[k]=e.target.checked;saveS();AU.init();AU.sync();cb&&cb();}}));
+function showSettings(){const out=h('div',{style:'font-size:.88em;margin-top:8px'}),rr=()=>{if(screen!=='menu')render();};
+openModal(h('div',null,h('h2',null,'⚙️ ตั้งค่า'),sw('music','🎵 ดนตรีประกอบ',rr),sw('sfx','🔔 เสียงเอฟเฟกต์',rr),sw('showNames','แสดงชื่อสัตว์บนการ์ด',rr),sw('showFacts','แสดงข้อมูลสัตว์ (ปุ่ม i และสัญลักษณ์)',rr),sw('expert','🧠 โหมดผู้เชี่ยวชาญ (ความสัมพันธ์คลุมเครือขึ้น)'),
+h('h3',null,'ระดับความยากของบอท'),seg(DIFFS,'diff'),h('h3',null,'ผู้ให้คำใบ้ในเกมถัดไป (โหมดบอท)'),seg(GMODES,'giverMode'),
+h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>{out.textContent='กำลังทดสอบ…';setTimeout(()=>{out.innerHTML='';try{runTests().forEach(([ok,t])=>out.append(h('div',null,(ok?'✅ ':'❌ ')+t)));}catch(e){out.append(h('div',{class:'err'},'ทดสอบล้มเหลว: '+e.message));}},50);}},'🧪 ทดสอบระบบ'),h('button',{class:'btn sm gh',onclick:()=>{St.del('wtc_solo');toast('ลบเกมที่บันทึกไว้แล้ว');}},'ลบเกมที่บันทึกไว้')),out));}
+function copyText(t){const ok=()=>toast('คัดลอกแล้ว: '+t),fb=()=>{try{const ta=h('textarea',{style:'position:fixed;opacity:0'});ta.value=t;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();ok();}catch(e){toast('คัดลอกไม่ได้ กรุณาจดรหัส: '+t,1);}};try{navigator.clipboard.writeText(t).then(ok,fb);}catch(e){fb();}}
+function shareLink(){try{const u=new URL(location.href);if(!/^(https?|file):$/.test(u.protocol))return N.code;u.search='?room='+N.code;u.hash='';return u.toString();}catch(e){return N.code;}}
+
+/* ===== ROUTER ===== */
+let screen='menu',MODE='solo',uiPick=null,uiHide=false,uiRole=S.lastRole||'guesser',encF='all',onlineErr='';
+function go(s){screen=s;render();try{scrollTo(0,0);}catch(e){}}
+function render(){const ae=document.activeElement,keep=ae&&ae.id&&ae.tagName==='INPUT'?{id:ae.id,v:ae.value,s:ae.selectionStart}:null,sd=$('.side'),st=sd?sd.scrollTop:0;
+try{const f={menu:vMenu,mode:vMode,solo:vSolo,online:vOnline,lobby:vLobby,game:vGame,ency:vEncy,tut:vTut}[screen]||vMenu;APP.replaceChildren(f());}
+catch(e){console.error(e);APP.replaceChildren(h('div',{class:'scr menu'},h('div',{class:'panel'},h('h3',null,'เกิดข้อผิดพลาด'),h('p',null,String(e.message)),h('button',{class:'btn',onclick:()=>go('menu')},'กลับเมนู'))));}
+if(keep){const el=document.getElementById(keep.id);if(el&&!el.disabled){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.s);}catch(e){}}}
+const s2=$('.side');if(s2)s2.scrollTop=st;const lg=$('#log');if(lg)lg.scrollTop=lg.scrollHeight;}
+
+/* ===== MENU / MODE / SETUP / ENCYCLOPEDIA ===== */
+function vMenu(){const b=[],sv=dec(St.get('wtc_solo',null)),fresh=x=>x&&Date.now()-x.t<3*3600e3;
+if(N.st)b.push(h('button',{class:'btn gold',onclick:()=>{MODE='online';go(N.st.phase==='lobby'?'lobby':'game');}},'↻ กลับสู่ห้อง '+N.code));
+if(sv&&sv.grid&&!sv.result)b.push(h('button',{class:'btn gold',onclick:()=>{G=sv;MODE='solo';go('game');step();}},'▶ เล่นต่อเกมที่ค้างไว้'));
+b.push(h('button',{class:'btn'+(b.length?'':' gold'),onclick:()=>go('mode')},'🎮 เริ่มเล่น'));
+const hs=St.get('wtc_host',null),cs=St.get('wtc_client',null);
+if(!N.peer&&fresh(hs))b.push(h('button',{class:'btn gh',onclick:()=>hostResume(hs)},`↻ เปิดห้อง ${hs.code} ต่อ (โฮสต์)`));
+if(!N.peer&&fresh(cs))b.push(h('button',{class:'btn gh',onclick:()=>clientJoin(cs.code,cs.name)},`↻ กลับเข้าห้อง ${cs.code} ในชื่อ ${cs.name}`));
+b.push(h('button',{class:'btn',onclick:()=>{Object.assign(TUT,{step:0,pick:null,done:{},sel:[],elim:[],msg:null});go('tut');}},'🎓 บทเรียนแบบลงมือเล่น'),h('button',{class:'btn',onclick:()=>go('ency')},'📖 สารานุกรมสัตว์'),h('div',{class:'g2'},h('button',{class:'btn gh',onclick:showRules},'📜 กติกา'),h('button',{class:'btn gh',onclick:showSettings},'⚙️ ตั้งค่า')));
+return h('div',{class:'scr menu'},h('div',{style:'color:#c9a24a;letter-spacing:.6em'},'❦ ❦ ❦'),h('h1',{class:'logo'},'ใครเอ่ย?'),h('h2',{class:'sub'},'ปริศนาโลกสัตว์'),h('div',{class:'en'},"WHO'S THAT CREATURE?"),h('div',{class:'tagl'},'“หนึ่งตัวคือคำตอบ อีกสิบเอ็ดตัวคือปริศนา”'),h('div',{class:'fan'},['fox','tiger','owl'].map(id=>card(id,{info:false,names:true}))),h('div',{class:'mb'},b),h('div',{style:'font-size:.8em;opacity:.6'},'เกมการ์ดทายสัตว์แบบร่วมมือ · 2–8 คน · 5–15 นาที'));}
+function vMode(){return h('div',{class:'scr'},hdr('เลือกโหมดการเล่น'),h('div',{class:'g2',style:'max-width:760px;width:100%'},
+h('div',{class:'panel mc',onclick:()=>go('solo')},h('div',{class:'ic'},'🤖'),h('h2',null,'เล่นกับบอท'),h('p',{class:'mu'},'เป็นผู้ทายหรือผู้ให้คำใบ้ก็ได้ · ง่าย / ปกติ / ยาก')),
+h('div',{class:'panel mc',onclick:()=>{onlineErr='';MODE='online';go(N.st?(N.st.phase==='lobby'?'lobby':'game'):'online');}},h('div',{class:'ic'},'🌐'),h('h2',null,'ออนไลน์กับเพื่อน'),h('p',{class:'mu'},'2–8 คน · P2P · รหัสห้อง 5 ตัว · แชร์ลิงก์ได้'))));}
+function vSolo(){const rc=(r,t,d)=>h('div',{class:'ch'+(uiRole===r?' on':''),onclick:()=>{uiRole=r;render();}},h('b',null,t),h('span',{class:'mu'},d));
+return h('div',{class:'scr'},hdr('🤖 เล่นกับบอท',()=>go('mode')),h('div',{class:'wrap'},
+h('div',{class:'panel'},h('h3',null,'🎭 เลือกบทบาท'),h('div',{class:'g2'},rc('guesser','🔍 ผู้ทาย','บอทให้คำใบ้ คุณตีความและตัดสัตว์'),rc('giver','🤫 ผู้ให้คำใบ้','คุณเห็นสัตว์ลับ นำทางบอทผู้ทาย 3 ตัว'))),
+h('div',{class:'panel'},h('h3',null,'🎚️ ระดับความยาก'),seg(DIFFS,'diff'),sw('expert','🧠 โหมดผู้เชี่ยวชาญ'),sw('showNames','แสดงชื่อสัตว์บนการ์ด'),sw('showFacts','แสดงข้อมูลสัตว์')),
+h('button',{class:'btn gold',onclick:()=>newSolo(uiRole)},'▶ เริ่มเกม')));}
+function vEncy(){const list=ANIMALS.filter(a=>encF==='all'||a.cls===encF);return h('div',{class:'scr'},hdr('📖 สารานุกรมสัตว์ 30 ชนิด'),h('div',{class:'flt'},[['all','ทั้งหมด'],...Object.entries(L.cls)].map(([k,t])=>h('button',{class:encF===k?'on':'',onclick:()=>{encF=k;render();}},(L.ci[k]||'✨')+' '+t))),h('div',{class:'eg'},list.map(a=>card(a.id,{names:true,facts:true,onclick:()=>showDetail(a.id)}))));}
+
+/* ===== SOLO GAME ===== */
+let G=null;const remOf=g=>g.grid.filter(x=>!g.elim.includes(x)),saveG=()=>{if(G)St.set('wtc_solo',enc(G));};
+const BOTS=['น้องฮูก','ลุงหมี','ป้าเต่า'];
+function newSolo(role){if(N.peer){netLeave(true);toast('ออกจากห้องออนไลน์แล้ว');}clearTimers('solo');closeModal();const d=shuffle(ANIMALS.map(a=>a.id));
+G={id:uid(8),role,secret:d[0],grid:shuffle(d.slice(0,12)),hand:d.slice(12,17),pile:d.slice(17),clues:[],elim:[],sel:[],round:1,phase:'clue',result:null,diff:S.diff,expert:S.expert,wait:null,log:[{s:1,t:role==='giver'?'คุณเป็นผู้ให้คำใบ้ · บอท 3 ตัวเป็นผู้ทาย':'บอทเป็นผู้ให้คำใบ้ · คุณเป็นผู้ทาย'}]};
+MODE='solo';S.lastRole=uiRole=role;saveS();saveG();uiPick=null;go('game');step();}
+function step(){if(!G||G.result)return;clearTimers('solo');G.wait=null;
+if(G.role==='guesser'&&G.phase==='clue'){G.wait='บอทผู้ให้คำใบ้กำลังเลือกการ์ด…';later(aiGive,1500,'solo');}
+else if(G.role==='giver'&&G.phase==='elim'){G.wait='บอทผู้ทายกำลังปรึกษากัน…';later(aiGuess,1100,'solo');}render();}
+function aiGive(){if(!G||G.phase!=='clue'||G.result)return;const p=aiPickClue(G.hand,G.secret,remOf(G),G.clues,NEED[G.round-1],G.expert?'hard':G.diff);G.log.push({s:1,t:`บอทวาง ${AM[p.id].th} ${p.o==='v'?'แนวตั้ง (คล้าย)':'แนวนอน (ต่าง)'}`});soloClue(p.id,p.o);}
+function soloClue(id,o){if(!G||G.phase!=='clue')return;const i=G.hand.indexOf(id);if(i<0||!['v','h'].includes(o))return toast('เล่นการ์ดใบนี้ไม่ได้',1);G.hand.splice(i,1);if(G.pile.length)G.hand.push(G.pile.shift());G.clues.push({id,o});G.phase='elim';G.sel=[];saveG();step();}
+function aiGuess(){if(!G||G.phase!=='elim'||G.result)return;const c=remOf(G),need=NEED[G.round-1],last=G.clues[G.clues.length-1],ip=interp(last.id,c),n=AM[last.id].th;
+G.log.push({b:BOTS[0],t:last.o==='v'?`${n}แนวตั้ง… คงหมายถึง "${ip[0]||'บางอย่าง'}"${ip[1]?` หรือ "${ip[1]}"`:''}`:`${n}แนวนอน แปลว่าสัตว์ลับไม่${ip[0]?`ใช่พวก "${ip[0]}"`:'เหมือนตัวนี้'}`});
+if(G.clues.length>1)G.log.push({b:BOTS[2],t:'อย่าลืมดูคำใบ้ทุกใบประกอบกันนะ'});render();
+later(()=>{if(!G||G.phase!=='elim')return;const ids=aiElim(c,G.clues,need,(NOISE[G.diff]||.35)+(G.expert?.2:0));G.sel=ids;G.log.push({b:BOTS[1],t:'ตกลง ขอตัด '+ids.map(x=>nm(x,G.grid)).join(', ')});render();later(()=>soloElim(ids),1200,'solo');},1500,'solo');}
+function soloToggle(id){if(!G||G.role!=='guesser'||G.phase!=='elim'||G.result||!remOf(G).includes(id))return;const need=NEED[G.round-1],i=G.sel.indexOf(id);if(i>=0)G.sel.splice(i,1);else{if(G.sel.length>=need)return toast(`รอบนี้ตัดได้ ${need} ตัวเท่านั้น — แตะตัวที่เลือกไว้เพื่อยกเลิก`,1);G.sel.push(id);}AU.sfx('click');saveG();render();}
+function soloElim(ids){if(!G||G.phase!=='elim')return;const need=NEED[G.round-1],c=remOf(G);if(ids.length!==need||new Set(ids).size!==need||ids.some(x=>!c.includes(x)))return toast(`ต้องเลือกตัดให้ครบ ${need} ตัวพอดี`,1);
+G.elim.push(...ids);G.sel=[];
+if(ids.includes(G.secret)){G.result='lose';G.phase='over';}else if(G.round===5){G.result='win';G.phase='over';}else{G.round++;G.phase='clue';G.log.push({s:1,t:`✅ ปลอดภัย! สัตว์ลับยังอยู่ เหลือ ${remOf(G).length} ตัว`});AU.sfx('safe');}
+if(G.result)St.del('wtc_solo');else saveG();step();render();}
+function soloHint(){if(!G||G.phase!=='elim')return;const ids=aiElim(remOf(G),G.clues,NEED[G.round-1],.25);G.log.push({b:'น้องฮูก (ผู้ช่วย)',t:`ฉันว่าตัด ${ids.map(x=>nm(x,G.grid)).join(', ')} น่าจะปลอดภัย… แต่ฉันก็ไม่รู้คำตอบนะ!`});render();}
+const roleTh=r=>r==='giver'?'ผู้ให้คำใบ้':'ผู้ทาย';
+function nextRole(){const r=G?G.role:'guesser';if(S.giverMode==='rotate')return r==='giver'?'guesser':'giver';if(S.giverMode==='random')return rnd(2)?'giver':'guesser';return r;}
+function vmSolo(){const g=G,amG=g.role==='giver';return{gameId:g.id,round:g.round,phase:g.phase,grid:g.grid,elim:g.elim,clues:g.clues,sel:g.sel,amG,secret:(amG||g.result)?g.secret:null,showSec:(amG&&!uiHide)||!!g.result,hand:amG?g.hand:null,result:g.result,canSel:!amG&&g.phase==='elim'&&!g.result,wait:g.wait||'รอสักครู่…',log:g.log,
+act:{clue:soloClue,toggle:soloToggle,confirm:()=>soloElim(G.sel.slice()),clear:()=>{G.sel=[];render();},hint:amG?null:soloHint},
+endBtns:()=>{const nr=nextRole();return[h('button',{class:'btn gold',onclick:()=>newSolo(nr)},`▶ เกมใหม่ (เป็น${roleTh(nr)})`),h('button',{class:'btn',onclick:()=>newSolo(G.role==='giver'?'guesser':'giver')},'🔄 สลับบทบาท'),h('button',{class:'btn gh',onclick:()=>{closeModal();go('menu');}},'เมนูหลัก')];}};}
+
+/* ===== SHARED GAME VIEW ===== */
+const ANIM={gid:null,nc:0,el:[],round:0,end:null};
+function animPrep(vm){const r={deal:false,nc:-1,ne:new Set()};if(!vm.gameId||vm.grid.length!==12)return r;
+if(ANIM.gid!==vm.gameId){Object.assign(ANIM,{gid:vm.gameId,nc:vm.clues.length,el:vm.elim.slice(),round:vm.round});r.deal=true;closeModal();AU.sfx('deal');if(!vm.result)later(()=>banner(`รอบที่ ${vm.round}`,`วางคำใบ้ 1 ใบ แล้วตัดสัตว์ ${NEED[vm.round-1]} ตัว`),900);return r;}
+if(vm.clues.length>ANIM.nc){r.nc=ANIM.nc;AU.sfx(vm.clues[vm.clues.length-1].o==='h'?'rotate':'place');ANIM.nc=vm.clues.length;}
+const ne=vm.elim.filter(x=>!ANIM.el.includes(x));if(ne.length){ne.forEach(x=>r.ne.add(x));AU.sfx('elim');ANIM.el=vm.elim.slice();}
+if(vm.round!==ANIM.round){ANIM.round=vm.round;if(!vm.result)later(()=>banner(`รอบที่ ${vm.round}`,`ต้องตัดสัตว์ ${NEED[vm.round-1]} ตัว`),700);}return r;}
+function quitGame(){ask(MODE==='online'?'ออกจากห้องออนไลน์?':'กลับเมนู? (เกมถูกบันทึกไว้เล่นต่อได้)',()=>{if(MODE==='online')netLeave(true);else clearTimers('solo');go('menu');});}
+function vGame(){const vm=MODE==='online'?(N.st&&N.st.phase!=='lobby'?vmOnline():null):(G?vmSolo():null);
+if(!vm){later(()=>go(MODE==='online'?(N.st?'lobby':'online'):'menu'),0);return h('div');}
+const an=animPrep(vm),rem=vm.grid.filter(id=>!vm.elim.includes(id)),need=NEED[vm.round-1]||0;
+const top=h('div',{class:'top'},h('div',{class:'brand'},'🌿 ใครเอ่ย?'),h('div',{class:'pips'},NEED.map((n,i)=>h('div',{class:'pip'+(i+1===vm.round&&!vm.result?' cur':(i+1<vm.round||vm.result==='win')?' done':'')},h('b',null,'รอบ '+(i+1)),h('small',null,'ตัด '+n)))),
+MODE==='online'?h('button',{class:'chc',title:'คัดลอกลิงก์เชิญ',onclick:()=>copyText(shareLink())},'ห้อง '+N.code):null,
+h('button',{class:'ib'+(S.music?'':' off'),title:'ดนตรี',onclick:()=>{S.music=!S.music;saveS();AU.init();AU.sync();render();}},'🎵'),h('button',{class:'ib'+(S.sfx?'':' off'),title:'เสียงเอฟเฟกต์',onclick:()=>{S.sfx=!S.sfx;saveS();render();}},'🔔'),
+h('button',{class:'ib',title:'กติกา',onclick:showRules},'?'),h('button',{class:'ib',title:'ตั้งค่า',onclick:showSettings},'⚙'),h('button',{class:'ib',title:'ออก',onclick:quitGame},'⏏'));
+const strip=MODE==='online'&&N.status?h('div',{class:'strip'},N.status):h('div');
+const board=h('div',{class:'board'},vm.grid.length?vm.grid.map((id,i)=>{const e=vm.elim.includes(id),cl=[an.deal?'dl':'',e?'el':'',an.ne.has(id)?'je':'',vm.sel.includes(id)?'sel':'',vm.secret&&id===vm.secret&&vm.showSec?'sm2':''].join(' ').trim();const c=card(id,{cls:cl,style:'--i:'+i,onclick:vm.canSel&&!e?()=>vm.act.toggle(id):null});if(e)c.append(h('div',{class:'stp'},h('span',null,'ตัดออก')));return c;}):h('div',{style:'grid-column:1/-1;text-align:center;padding:60px 10px;font-family:Mitr'},'🃏 กำลังสับและแจกการ์ด…'));
+const role=h('div',{class:'panel'},h('div',{class:'ff',style:'font-size:1.1em;color:'+(vm.amG?'#8a5a10':'#2f7a45')},vm.amG?'🤫 คุณคือผู้ให้คำใบ้':'🔍 คุณคือผู้ทาย'),h('div',{class:'mu'},vm.amG?'ห้ามพูด พิมพ์ หรือชี้ — สื่อสารด้วยการ์ดคำใบ้เท่านั้น':'ช่วยกันหาสัตว์ลับ 1 ตัวจาก 12 ตัว'),
+vm.amG&&vm.secret&&!vm.result?h('div',{class:'sec'+(uiHide?' hid':'')},card(vm.secret,{mini:true}),h('div',null,h('div',{class:'ff',style:'color:#5b3b20'},'สัตว์ลับของคุณ'),h('button',{class:'btn sm gh',onclick:()=>{uiHide=!uiHide;render();}},uiHide?'👁 แสดง':'🙈 ซ่อนจากคนข้าง ๆ'))):null,
+vm.amG&&!vm.secret&&vm.phase!=='deal'?h('div',{class:'err'},'ไม่พบข้อมูลลับของเกมนี้บนอุปกรณ์นี้'):null,h('div',{class:'mu',style:'margin-top:6px'},`เหลือ ${rem.length} ตัว · ตัดแล้ว ${vm.elim.length} ตัว`));
+const track=h('div',{class:'panel'},h('h3',null,'🃏 คำใบ้ทั้งหมด'),h('div',{class:'clues'},[0,1,2,3,4].map(i=>{const c=vm.clues[i];if(!c)return h('div',{class:'cs'},h('div',{class:'cb'}),h('span',{class:'cl',style:'color:#a88a5a'},'รอบ '+(i+1)));return h('div',{class:'cs'},h('div',{class:'cb '+c.o+(an.nc>=0&&i>=an.nc?' nw':'')},card(c.id,{mini:true,onclick:()=>showDetail(c.id)})),h('span',{class:'cl '+c.o},c.o==='v'?'▮ คล้าย':'▬ ต่าง'));})));
+let act;
+if(vm.result)act=h('div',{class:'panel'},h('h3',null,vm.result==='win'?'🏆 ทีมชนะ!':'💥 ทีมแพ้'),h('button',{class:'btn gold',onclick:()=>showEnd(vm)},'ดูเฉลยและคำอธิบาย'));
+else if(vm.amG&&vm.phase==='clue'&&vm.hand){if(uiPick&&!vm.hand.includes(uiPick))uiPick=null;let hint=null;if(uiPick&&vm.secret&&S.showFacts){const r=relLists(vm.secret,uiPick);hint=h('div',{class:'hint'},h('b',null,`${AM[uiPick].th} กับ ${AM[vm.secret].th}`),h('div',null,'จุดร่วม: '+(r.sh.join(' · ')||'—')),h('div',null,'จุดต่าง: '+(r.df.join(' · ')||'—')));}
+const play=o=>{const id=uiPick;uiPick=null;vm.act.clue(id,o);};
+act=h('div',{class:'panel'},h('h3',null,`✋ รอบที่ ${vm.round}: เลือกการ์ดคำใบ้`),h('div',{class:'mu'},`แตะการ์ดในมือ แล้วเลือกวิธีวาง (ผู้ทายต้องตัด ${need} ตัว)`),h('div',{class:'hand'},vm.hand.map(id=>card(id,{mini:true,cls:uiPick===id?'pk':'',onclick:()=>{uiPick=uiPick===id?null:id;AU.sfx('click');render();}}))),
+h('div',{class:'or'},h('button',{class:'ob v',disabled:!uiPick,onclick:()=>play('v')},h('i'),'วางแนวตั้ง',h('small',null,'สัตว์ลับ "คล้าย" ตัวนี้')),h('button',{class:'ob h',disabled:!uiPick,onclick:()=>play('h')},h('i'),'วางแนวนอน',h('small',null,'สัตว์ลับ "ต่าง" จากตัวนี้'))),hint);}
+else if(!vm.amG&&vm.phase==='elim')act=h('div',{class:'panel'},h('div',{class:'need'},`รอบที่ ${vm.round} ต้องตัด `,h('span',{class:'big'},need),' ตัว'),h('div',{class:'mu'},'แตะสัตว์ที่คิดว่า "ไม่ใช่" สัตว์ลับ'+(MODE==='online'?' (ทั้งทีมเห็นการเลือกเดียวกัน)':'')),h('div',{class:'chips'},`เลือกแล้ว ${vm.sel.length}/${need}:`,vm.sel.map(id=>h('span',{class:'chip r'},nm(id,vm.grid)))),
+h('div',{class:'row'},h('button',{class:'btn red',disabled:vm.sel.length!==need,onclick:vm.act.confirm},'✂ ยืนยันการตัด'),h('button',{class:'btn sm gh',onclick:vm.act.clear},'ล้าง'),vm.act.hint?h('button',{class:'btn sm gh',onclick:vm.act.hint},'💡 ถามบอทผู้ช่วย'):null));
+else act=h('div',{class:'panel'},h('div',{class:'wait'},h('div',{class:'spin'}),vm.wait||'รอสักครู่…'));
+const extra=MODE==='online'?[chatPanel(N.st),playersPanel(N.st)]:[h('div',{class:'panel'},h('h3',null,vm.amG?'🦉 วงปรึกษาของบอทผู้ทาย':'📋 บันทึกเกม'),h('div',{class:'log',id:'log'},vm.log.slice(-30).map(m=>h('div',{class:'msg'+(m.s?' sy':'')+(m.b?' bo':'')},m.s?m.t:[h('b',null,m.b+': '),m.t]))))];
+if(vm.result&&ANIM.end!==vm.gameId){ANIM.end=vm.gameId;later(()=>showEnd(vm),1000);}
+return h('div',{id:'game'},top,strip,h('div',{class:'gm'},h('div',{class:'bw'},board),h('div',{class:'side'},role,act,track,extra)));}
+function showEnd(vm){const win=vm.result==='win',sec=vm.secret,sa=sec?AM[sec]:null;AU.sfx(win?'win':'lose');if(win)confetti();
+openModal(h('div',{class:win?'':'shk'},h('div',{class:'et '+(win?'w':'l')},win?'🎉 ทีมชนะ!':'💥 ทีมแพ้!'),h('p',null,win?`ผ่านครบ 5 รอบ สัตว์ลับรอดเป็นตัวสุดท้าย${sa?' — '+sa.th:''}`:`ทีมเผลอตัด${sa?sa.th:'สัตว์ลับ'}ออกในรอบที่ ${vm.round}`),vm.alert?h('div',{class:'err'},vm.alert):null,
+sa?h('div',{class:'flip'},h('div',{class:'fi'},card(sec,{info:false,names:true}))):h('p',{class:'mu'},'(ไม่ได้รับการเปิดเผยสัตว์ลับ)'),sa?h('div',{class:'ff'},`สัตว์ลับคือ ${sa.th} (${sa.en})`):null,
+sa?h('div',null,h('div',{class:'ff',style:'color:#5b3b20;margin-top:8px'},'🔎 คำใบ้แต่ละใบเชื่อมโยงกับสัตว์ลับอย่างไร'),vm.clues.map(c=>h('div',{class:'ex'},h('div',{class:'cb '+c.o},card(c.id,{mini:true,names:true})),h('div',null,h('b',null,(c.o==='v'?'แนวตั้ง · ':'แนวนอน · ')+AM[c.id].th),h('div',null,relText(sec,c.id,c.o)))))):null,
+h('div',{class:'row',style:'justify-content:center'},vm.endBtns())),'c');}
+
+/* ===== ONLINE P2P (PeerJS / WebRTC, host-authoritative) ===== */
+const PCFG={debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:global.stun.twilio.com:3478']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]}};
+const N={};const nreset=()=>Object.assign(N,{peer:null,host:false,code:'',name:'',conns:{},hc:null,H:null,st:null,priv:null,status:'',retry:0,seen:{},leaving:false,opened:false,reopen:false,retrying:false,iv:null,last:0});nreset();
+function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('หมดเวลาโหลดระบบเครือข่าย กรุณาตรวจสอบอินเทอร์เน็ต'));}},15000);
+const add=(src,next)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{if(window.Peer&&!done){done=true;clearTimeout(t);res();}else next();};s.onerror=next;document.head.append(s);};
+add('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',()=>add('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',()=>{if(!done){done=true;clearTimeout(t);rej(new Error('โหลดระบบเครือข่ายไม่สำเร็จ (ต้องใช้อินเทอร์เน็ต)'));}}));});}
+function fail(m){netLeave(false);onlineErr=m;screen='online';render();}
+function netLeave(explicit){N.leaving=true;if(N.iv)clearInterval(N.iv);clearTimers('net');const code=N.code,host=N.host;try{N.peer&&N.peer.destroy();}catch(e){}if(explicit){St.del(host?'wtc_host':'wtc_client');St.del('wtc_priv_'+code);}nreset();ANIM.gid=null;}
+function routeOnline(){if(MODE!=='online')return;if(['online','lobby','game'].includes(screen)){if(N.st)screen=N.st.phase==='lobby'?'lobby':'game';render();}}
+function startNetTimers(){if(N.iv)clearInterval(N.iv);N.iv=setInterval(()=>{if(N.host&&N.H){const H=N.H,now=Date.now();let ch=false;Object.values(N.conns).forEach(c=>{if(c.open)try{c.send({t:'ping'});}catch(e){}});H.players.forEach(p=>{if(p.name===N.name)return;const on=!!(N.conns[p.name]&&N.conns[p.name].open&&now-(N.seen[p.name]||0)<16000);if(on!==p.online){p.online=on;ch=true;H.chat.push({sys:1,t:p.name+(on?' กลับมาออนไลน์':' ขาดการเชื่อมต่อ')});}});if(ch)hostCommit();}
+else if(!N.host&&N.hc&&N.hc.open&&Date.now()-N.last>16000){try{N.hc.close();}catch(e){}clientRetry();}},5000);}
+/* private data: lives only on the clue giver's device */
+const pkey=()=>'wtc_priv_'+N.code;
+function savePriv(p){N.priv=p;St.set(pkey(),enc(p));}
+function getPriv(gid){if(N.priv&&N.priv.gameId===gid)return N.priv;const p=dec(St.get(pkey(),null));if(p&&p.gameId===gid){N.priv=p;return p;}return null;}
+function giverRecv(d){if(d.t==='deal'){let pv=getPriv(d.gameId);if(!pv){const k=shuffle(ANIMALS.map(a=>a.id));pv={gameId:d.gameId,secret:k[0],salt:uid(16),grid:shuffle(k.slice(0,12)),hand:k.slice(12,17),pile:k.slice(17)};savePriv(pv);}sendHost({t:'dealt',gameId:pv.gameId,grid:pv.grid,commit:hashStr(pv.secret+':'+pv.salt+':'+pv.gameId)});}
+else if(d.t==='check'){const pv=getPriv(d.gameId);if(!pv)return toast('ไม่พบข้อมูลลับของเกมนี้บนอุปกรณ์นี้',1);const hit=Array.isArray(d.ids)&&d.ids.includes(pv.secret),out={t:'verdict',gameId:d.gameId,round:d.round,hit};if(hit||d.round>=5){out.secret=pv.secret;out.salt=pv.salt;}sendHost(out);}}
+function giverPlay(id,o){const s=N.st,pv=getPriv(s.gameId);if(!pv||s.phase!=='clue'||s.giver!==N.name)return toast('วางคำใบ้ไม่ได้ตอนนี้',1);const i=pv.hand.indexOf(id);if(i<0)return toast('การ์ดนี้ไม่อยู่ในมือ',1);pv.hand.splice(i,1);if(pv.pile.length)pv.hand.push(pv.pile.shift());savePriv(pv);sendHost({t:'clue',gameId:s.gameId,id,o});}
+function sendHost(m){if(N.host){try{hostAct(N.name,m);}catch(e){console.error(e);toast('ข้อผิดพลาด: '+e.message,1);}return;}if(N.hc&&N.hc.open){try{N.hc.send(m);}catch(e){toast('ส่งข้อมูลไม่สำเร็จ',1);}}else toast('ยังไม่ได้เชื่อมต่อกับโฮสต์ กำลังลองใหม่…',1);}
+/* HOST */
+const mkHost=name=>({code:N.code,players:[{name,online:true,host:true}],giver:name,giverMode:S.giverMode,phase:'lobby',gameId:null,round:0,grid:[],clues:[],elim:[],sel:[],pending:null,commit:null,result:null,secret:null,alert:null,chat:[{sys:1,t:'สร้างห้องแล้ว ชวนเพื่อนด้วยรหัสหรือลิงก์'}],games:0});
+async function hostCreate(name){if(N.peer)netLeave(false);nreset();onlineErr='';MODE='online';N.host=true;N.name=name;N.code=genCode();N.H=mkHost(name);St.del('wtc_client');N.status='กำลังเปิดห้อง…';screen='online';render();try{await loadPeer();}catch(e){return fail(e.message);}openHostPeer();}
+async function hostResume(sv){if(N.peer)netLeave(false);nreset();onlineErr='';MODE='online';N.host=true;N.name=sv.name;N.code=sv.code;N.H=sv.H;N.H.players.forEach(p=>p.online=p.name===N.name);N.reopen=true;N.status='กำลังเปิดห้องเดิม…';screen='online';render();try{await loadPeer();}catch(e){return fail(e.message);}openHostPeer();}
+function openHostPeer(){if(!N.host)return;let p;try{p=new Peer('wtc5-'+N.code,PCFG);}catch(e){return fail('เปิดการเชื่อมต่อไม่ได้: '+e.message);}N.peer=p;const to=later(()=>{if(!N.opened&&N.peer===p)fail('เชื่อมต่อเซิร์ฟเวอร์จับคู่ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');},20000,'net');
+p.on('open',()=>{clearTimeout(to);N.opened=true;N.status='';N.retry=0;N.H.code=N.code;startNetTimers();hostCommit();resendPending();});
+p.on('connection',c=>{c.on('data',d=>{try{hostRecv(c,d);}catch(e){console.error(e);}});c.on('close',()=>hostDrop(c));c.on('error',()=>hostDrop(c));});
+p.on('disconnected',()=>{if(!N.leaving&&N.peer===p&&!p.destroyed){N.status='หลุดจากเซิร์ฟเวอร์จับคู่ กำลังเชื่อมต่อใหม่…';render();later(()=>{try{p.reconnect();}catch(e){}},2000,'net');}});
+p.on('error',e=>{if(N.peer!==p)return;if(e.type==='unavailable-id'){clearTimeout(to);try{p.destroy();}catch(_){}if(!N.reopen){N.code=genCode();N.H.code=N.code;openHostPeer();return;}if(N.retry<20){N.retry++;N.status=`รหัสห้องยังถูกจองค้าง กำลังลองใหม่ (${N.retry}/20)…`;render();later(openHostPeer,3000,'net');}else fail('เปิดห้องรหัสเดิมไม่สำเร็จ ลองสร้างห้องใหม่');return;}
+if(!N.opened&&e.type!=='peer-unavailable'){clearTimeout(to);fail(e.type==='browser-incompatible'?'เบราว์เซอร์นี้ไม่รองรับ WebRTC':'เชื่อมต่อเซิร์ฟเวอร์จับคู่ไม่ได้ ('+e.type+')');return;}
+if(e.type!=='peer-unavailable')toast('เครือข่ายมีปัญหา: '+e.type,1);});}
+function hostRecv(c,d){const H=N.H;if(!H||!d||typeof d!=='object')return;
+if(d.t==='hello'){const name=cleanName(d.name);if(!name)return c.send({t:'err',msg:'ชื่อไม่ถูกต้อง',fatal:1});let p=H.players.find(x=>x.name===name);
+if(!p){if(name===N.name)return c.send({t:'err',msg:'ชื่อนี้ซ้ำกับโฮสต์',fatal:1});if(H.players.length>=8)return c.send({t:'err',msg:'ห้องเต็มแล้ว (สูงสุด 8 คน)',fatal:1});p={name,online:true};H.players.push(p);H.chat.push({sys:1,t:name+' เข้าห้อง'});}
+else{if(p.host)return c.send({t:'err',msg:'ชื่อนี้ซ้ำกับโฮสต์',fatal:1});const old=N.conns[name];if(old&&old!==c)try{old.close();}catch(e){}if(!p.online)H.chat.push({sys:1,t:name+' กลับเข้ามาแล้ว'});}
+p.online=true;c._n=name;N.conns[name]=c;N.seen[name]=Date.now();hostCommit();if(name===H.giver)resendPending();return;}
+const name=c._n;if(!name||N.conns[name]!==c)return;N.seen[name]=Date.now();if(d.t==='pong')return;hostAct(name,d);}
+function hostDrop(c){const H=N.H;if(!H||!c._n||N.conns[c._n]!==c)return;delete N.conns[c._n];const p=H.players.find(x=>x.name===c._n);if(p&&p.online){p.online=false;H.chat.push({sys:1,t:p.name+' ขาดการเชื่อมต่อ'});hostCommit();}}
+function reply(name,m){if(name===N.name)toast(m,1);else{const c=N.conns[name];if(c&&c.open)try{c.send({t:'err',msg:m});}catch(e){}}}
+function toGiver(m){const H=N.H;if(H.giver===N.name)setTimeout(()=>{try{giverRecv(m);}catch(e){console.error(e);}},30);else{const c=N.conns[H.giver];if(c&&c.open)try{c.send(m);}catch(e){}}}
+function resendPending(){const H=N.H;if(!H)return;if(H.phase==='deal')toGiver({t:'deal',gameId:H.gameId});else if(H.phase==='check'&&H.pending)toGiver({t:'check',gameId:H.gameId,ids:H.pending.ids,round:H.pending.round});}
+function hostCommit(){const H=N.H;if(!H)return;H.chat=H.chat.slice(-50);N.st=H;St.set('wtc_host',{code:N.code,name:N.name,H,t:Date.now()});Object.values(N.conns).forEach(c=>{if(c.open)try{c.send({t:'state',s:H});}catch(e){}});routeOnline();}
+function nextGiver(H){const on=H.players.filter(p=>p.online).map(p=>p.name);if(!on.length)return H.giver;if(H.giverMode==='random')return pick(on);if(H.giverMode==='fixed'&&on.includes(H.giver))return H.giver;const all=H.players.map(p=>p.name),i=all.indexOf(H.giver);for(let k=1;k<=all.length;k++){const n=all[(i+k)%all.length];if(on.includes(n))return n;}return on[0];}
+function hostStart(g){const H=N.H,on=H.players.filter(p=>p.online).map(p=>p.name);if(on.length<2)return reply(N.name,'ต้องมีผู้เล่นออนไลน์อย่างน้อย 2 คน');if(!on.includes(g))g=on[0];
+Object.assign(H,{giver:g,gameId:uid(8),round:0,grid:[],clues:[],elim:[],sel:[],pending:null,commit:null,result:null,secret:null,alert:null,phase:'deal'});H.chat.push({sys:1,t:`🎲 เริ่มเกมใหม่! ผู้ให้คำใบ้: ${g}`});toGiver({t:'deal',gameId:H.gameId});}
+function hostVerdict(name,d){const H=N.H;if(name!==H.giver||H.phase!=='check'||!H.pending||d.gameId!==H.gameId||d.round!==H.pending.round)return;const ids=H.pending.ids;H.elim.push(...ids);H.sel=[];H.pending=null;const remain=H.grid.filter(x=>!H.elim.includes(x));
+if(d.secret!==undefined){const ok=typeof d.secret==='string'&&hashStr(d.secret+':'+d.salt+':'+H.gameId)===H.commit&&H.grid.includes(d.secret)&&(d.hit?ids.includes(d.secret):(remain.length===1&&remain[0]===d.secret));if(ok)H.secret=d.secret;else H.alert='⚠️ ผลที่ผู้ให้คำใบ้แจ้งไม่ตรงกับรหัสยืนยันที่ล็อกไว้ตอนเริ่มเกม — เกมนี้ถือเป็นโมฆะ';}
+if(d.hit){H.result='lose';H.chat.push({sys:1,t:'💥 ตัดโดนสัตว์ลับ! ทีมแพ้'});}
+else if(H.round>=5){H.result='win';H.chat.push({sys:1,t:'🏆 ทีมชนะ!'});}
+else{H.round++;H.phase='clue';H.chat.push({sys:1,t:`✅ ปลอดภัย! สัตว์ลับยังอยู่ เหลือ ${remain.length} ตัว`});}
+if(H.result){H.phase='over';H.games++;if(d.secret===undefined)H.alert='⚠️ ผู้ให้คำใบ้ไม่ได้เปิดเผยสัตว์ลับ';}}
+function hostAct(name,d){const H=N.H;if(!H||!d)return;const isHost=name===N.name,err=m=>reply(name,m),inGame=!['lobby','over'].includes(H.phase),rem=H.grid.filter(x=>!H.elim.includes(x)),need=NEED[H.round-1];
+switch(d.t){
+case'chat':{const t=cleanText(d.text,120);if(!t)return;if(name===H.giver&&inGame)return err('ผู้ให้คำใบ้ห้ามสื่อสารระหว่างเกม');H.chat.push({n:name,t});break;}
+case'toggle':{if(H.phase!=='elim')return err('ยังไม่ถึงช่วงตัดสัตว์');if(name===H.giver)return err('ผู้ให้คำใบ้เลือกตัดไม่ได้');if(!rem.includes(d.id))return err('การ์ดนี้เลือกไม่ได้');const i=H.sel.indexOf(d.id);if(i>=0)H.sel.splice(i,1);else{if(H.sel.length>=need)return err(`รอบนี้ตัดได้ ${need} ตัวเท่านั้น`);H.sel.push(d.id);}break;}
+case'clear':if(H.phase!=='elim'||name===H.giver)return;H.sel=[];break;
+case'confirm':{if(H.phase!=='elim'||name===H.giver)return err('ยืนยันไม่ได้ตอนนี้');if(H.sel.length!==need)return err(`ต้องเลือกให้ครบ ${need} ตัวพอดี`);H.pending={ids:H.sel.slice(),round:H.round};H.phase='check';H.chat.push({sys:1,t:`${name} ยืนยันตัด: ${H.sel.map(x=>AM[x].th).join(', ')}`});toGiver({t:'check',gameId:H.gameId,ids:H.pending.ids,round:H.round});break;}
+case'clue':{if(name!==H.giver||H.phase!=='clue'||d.gameId!==H.gameId)return err('วางคำใบ้ไม่ได้ตอนนี้');if(!AM[d.id]||H.grid.includes(d.id)||H.clues.some(c=>c.id===d.id)||!['v','h'].includes(d.o))return err('การ์ดคำใบ้ไม่ถูกต้อง');H.clues.push({id:d.id,o:d.o});H.phase='elim';H.sel=[];break;}
+case'dealt':{if(name!==H.giver||H.phase!=='deal'||d.gameId!==H.gameId)return;const g=d.grid;if(!Array.isArray(g)||g.length!==12||new Set(g).size!==12||g.some(x=>!AM[x])||typeof d.commit!=='string')return err('ข้อมูลการแจกการ์ดไม่ถูกต้อง');H.grid=g.slice();H.commit=d.commit;H.phase='clue';H.round=1;break;}
+case'verdict':hostVerdict(name,d);break;
+case'start':{if(!isHost)return;if(inGame)return err('เกมกำลังดำเนินอยู่');const on=H.players.filter(p=>p.online).map(p=>p.name);hostStart(d.next?nextGiver(H):(H.giverMode==='random'&&on.length?pick(on):H.giver));break;}
+case'lobby':if(!isHost||inGame)return;H.phase='lobby';break;
+case'setGiver':if(!isHost||inGame)return;if(H.players.some(p=>p.name===d.name))H.giver=d.name;break;
+case'setMode':if(!isHost)return;if(['rotate','random','fixed'].includes(d.m))H.giverMode=d.m;break;
+default:return;}
+hostCommit();}
+/* CLIENT */
+async function clientJoin(code,name){if(N.peer)netLeave(false);nreset();onlineErr='';MODE='online';N.code=code;N.name=name;St.del('wtc_host');St.set('wtc_client',{code,name,t:Date.now()});N.status='กำลังเชื่อมต่อ…';screen='online';render();try{await loadPeer();}catch(e){return fail(e.message);}
+let p;try{p=new Peer(PCFG);}catch(e){return fail('เปิดการเชื่อมต่อไม่ได้: '+e.message);}N.peer=p;const to=later(()=>{if(!N.opened&&N.peer===p)fail('เชื่อมต่อเซิร์ฟเวอร์จับคู่ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต');},20000,'net');
+p.on('open',()=>{clearTimeout(to);N.opened=true;startNetTimers();clientConnect();});
+p.on('disconnected',()=>{if(!N.leaving&&N.peer===p&&!p.destroyed)later(()=>{try{p.reconnect();}catch(e){}},2000,'net');});
+p.on('error',e=>{if(N.peer!==p)return;if(e.type==='peer-unavailable'){N.status=`ไม่พบห้อง ${N.code} หรือโฮสต์ออฟไลน์ — กำลังลองใหม่…`;N.retrying=false;clientRetry();return;}if(!N.opened){clearTimeout(to);fail('เชื่อมต่อไม่ได้: '+e.type);}});}
+function clientConnect(){N.retrying=false;if(!N.peer||N.peer.destroyed||N.host)return;let c;try{c=N.peer.connect('wtc5-'+N.code,{reliable:true,serialization:'json'});}catch(e){return clientRetry();}if(!c)return clientRetry();N.hc=c;const to=later(()=>{if(!c.open&&N.hc===c){try{c.close();}catch(e){}clientRetry();}},10000,'net');
+c.on('open',()=>{clearTimeout(to);N.last=Date.now();try{c.send({t:'hello',name:N.name});}catch(e){}});
+c.on('data',d=>{if(N.hc!==c)return;try{clientRecv(d);}catch(e){console.error(e);}});
+c.on('close',()=>{if(N.hc===c)clientRetry();});c.on('error',()=>{});}
+function clientRetry(){if(N.leaving||!N.peer||N.host||N.retrying)return;N.retrying=true;if(N.st)N.status='ขาดการเชื่อมต่อกับโฮสต์ กำลังเชื่อมต่อใหม่…';render();later(clientConnect,3000,'net');}
+function clientRecv(d){if(!d||typeof d!=='object')return;N.last=Date.now();
+switch(d.t){case'state':N.status='';N.st=d.s;St.set('wtc_client',{code:N.code,name:N.name,t:Date.now()});routeOnline();break;
+case'ping':try{N.hc.send({t:'pong'});}catch(e){}break;
+case'deal':case'check':if(N.st&&N.st.giver===N.name)giverRecv(d);break;
+case'err':toast(d.msg,1);if(d.fatal){const m=d.msg;netLeave(true);onlineErr=m;screen='online';render();}break;}}
+function vmOnline(){const s=N.st,amG=s.giver===N.name,pv=amG&&s.gameId?getPriv(s.gameId):null,gp=s.players.find(p=>p.name===s.giver),gOn=gp&&gp.online;
+const wait={deal:gOn?'ผู้ให้คำใบ้กำลังสับและแจกการ์ด…':'รอผู้ให้คำใบ้กลับมาเชื่อมต่อ…',clue:amG?'ไม่พบการ์ดในมือบนอุปกรณ์นี้':`รอ ${s.giver} เลือกการ์ดคำใบ้…`,elim:'ผู้ทายกำลังปรึกษากัน… คุณได้แต่ลุ้นเงียบ ๆ!',check:gOn?'กำลังตรวจผลกับผู้ให้คำใบ้…':'รอผู้ให้คำใบ้กลับมาเพื่อตรวจผล…'}[s.phase];
+return{gameId:s.gameId,round:Math.max(1,s.round),phase:s.phase,grid:s.grid,elim:s.elim,clues:s.clues,sel:s.sel,amG,secret:s.secret||(pv&&pv.secret)||null,showSec:(amG&&!uiHide)||!!s.result,hand:pv?pv.hand:null,result:s.result,alert:s.alert,canSel:!amG&&s.phase==='elim',wait,
+act:{clue:giverPlay,toggle:id=>{AU.sfx('click');sendHost({t:'toggle',id});},confirm:()=>sendHost({t:'confirm'}),clear:()=>sendHost({t:'clear'}),hint:null},
+endBtns:()=>N.host?[h('button',{class:'btn gold',onclick:()=>{closeModal();sendHost({t:'start',next:true});}},'▶ เกมใหม่ (ผู้ให้คำใบ้คนถัดไป)'),h('button',{class:'btn gh',onclick:()=>{closeModal();sendHost({t:'lobby'});}},'กลับล็อบบี้')]:[h('button',{class:'btn gh',onclick:closeModal},'ปิด (รอโฮสต์เริ่มเกมใหม่)')]};}
+function sendChat(){const el=$('#chatin');if(!el)return;const v=cleanText(el.value,120);if(!v)return;el.value='';sendHost({t:'chat',text:v});}
+function chatPanel(s){const mu=s.giver===N.name&&!['lobby','over'].includes(s.phase);return h('div',{class:'panel'},h('h3',null,'💬 ห้องปรึกษา'),h('div',{class:'log',id:'log'},s.chat.map(m=>h('div',{class:'msg'+(m.sys?' sy':'')},m.sys?m.t:[h('b',null,m.n+': '),m.t]))),h('div',{style:'display:flex;gap:6px'},h('input',{class:'inp',id:'chatin',maxlength:120,placeholder:mu?'ผู้ให้คำใบ้ห้ามสื่อสารระหว่างเกม':'พิมพ์ข้อความ…',disabled:mu,onkeydown:e=>{if(e.key==='Enter')sendChat();}}),h('button',{class:'btn sm',disabled:mu,onclick:sendChat},'ส่ง')));}
+function playersPanel(s){return h('div',{class:'panel'},h('h3',null,`👥 ผู้เล่น ${s.players.length}/8`),s.players.map(p=>h('div',{class:'pr'},h('span',{class:'dot'+(p.online?'':' off')}),h('b',{style:'flex:1'},p.name),p.host?h('span',{class:'tag'},'โฮสต์'):null,p.name===s.giver?h('span',{class:'tag g'},'ผู้ให้คำใบ้'):null,p.name===N.name?h('span',{class:'tag'},'คุณ'):null,N.host&&s.phase==='lobby'&&p.name!==s.giver?h('button',{class:'btn sm gh',onclick:()=>sendHost({t:'setGiver',name:p.name})},'ให้เป็นผู้ใบ้'):null)));}
+function getName(){const v=cleanName(($('#nm')||{}).value);if(!v){toast('กรุณาใส่ชื่อผู้เล่น',1);return null;}S.name=v;saveS();return v;}
+function vOnline(){let c0='';try{c0=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);}catch(e){}const busy=!!N.peer&&!N.st;
+return h('div',{class:'scr'},hdr('🌐 เล่นออนไลน์',()=>{if(N.peer&&!N.st)netLeave(true);go('mode');}),h('div',{class:'wrap'},onlineErr?h('div',{class:'err'},onlineErr):null,
+busy?h('div',{class:'panel'},h('div',{class:'wait'},h('div',{class:'spin'}),N.status||'กำลังเชื่อมต่อ…'),h('div',{class:'row'},h('button',{class:'btn sm gh',onclick:()=>{netLeave(true);render();}},'ยกเลิก'))):[
+h('div',{class:'panel'},h('h3',null,'👤 ชื่อผู้เล่น'),h('input',{class:'inp',id:'nm',maxlength:16,placeholder:'ชื่อของคุณ',value:S.name||''}),h('div',{class:'mu',style:'margin-top:6px'},'ถ้าหลุด ใช้ชื่อเดิมและรหัสห้องเดิมเพื่อกลับเข้าเกม')),
+h('div',{class:'g2'},h('div',{class:'panel'},h('h3',null,'🏕️ สร้างห้อง'),h('p',{class:'mu'},'คุณจะเป็นโฮสต์ผู้ดูแลสถานะเกม'),h('button',{class:'btn gold',onclick:()=>{const n=getName();if(n)hostCreate(n);}},'สร้างห้องใหม่')),
+h('div',{class:'panel'},h('h3',null,'🔑 เข้าร่วมห้อง'),h('input',{class:'inp code',id:'cd',maxlength:5,placeholder:'รหัส',value:c0}),h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{const n=getName();if(!n)return;const c=($('#cd').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return toast('รหัสห้องต้องมี 5 ตัวอักษร',1);clientJoin(c,n);}},'เข้าร่วม')))),
+h('div',{class:'panel mu'},'เชื่อมต่อแบบ P2P ผ่าน WebRTC ใช้เซิร์ฟเวอร์จับคู่และ STUN/TURN สาธารณะ — ต้องมีอินเทอร์เน็ต · สัตว์ลับเก็บไว้บนเครื่องผู้ให้คำใบ้เท่านั้น')]));}
+function vLobby(){const s=N.st;if(!s){later(()=>go('online'),0);return h('div');}const onN=s.players.filter(p=>p.online).length;
+return h('div',{class:'scr'},hdr('🏕️ ล็อบบี้',()=>ask('ออกจากห้องนี้?',()=>{netLeave(true);go('menu');})),h('div',{class:'wrap',style:'max-width:760px'},N.status?h('div',{class:'err'},N.status):null,
+h('div',{class:'panel',style:'text-align:center'},h('div',{class:'mu'},'รหัสห้อง'),h('div',{class:'code'},N.code),h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn sm',onclick:()=>copyText(shareLink())},'🔗 คัดลอกลิงก์เชิญ'),h('button',{class:'btn sm gh',onclick:()=>copyText(N.code)},'คัดลอกรหัส'))),
+h('div',{class:'g2'},playersPanel(s),h('div',{class:'panel'},h('h3',null,'🎭 การเลือกผู้ให้คำใบ้'),h('div',{class:'seg'},GMODES.map(([k,t,d])=>h('div',{class:'ch'+(s.giverMode===k?' on':''),onclick:N.host?()=>sendHost({t:'setMode',m:k}):null},h('b',null,t),h('span',{class:'mu'},d)))),h('p',{class:'mu'},N.host?'แตะ "ให้เป็นผู้ใบ้" ที่รายชื่อเพื่อเลือกผู้ให้คำใบ้คนแรก':'โฮสต์เป็นผู้กำหนดบทบาท'))),
+chatPanel(s),N.host?h('button',{class:'btn gold',disabled:onN<2,onclick:()=>sendHost({t:'start'})},onN<2?'รอผู้เล่นออนไลน์อย่างน้อย 2 คน…':'▶ เริ่มเกม'):h('div',{class:'panel'},h('div',{class:'wait'},h('div',{class:'spin'}),'รอโฮสต์เริ่มเกม…'))));}
+
+/* ===== INTERACTIVE TUTORIAL ===== */
+const TUT={step:0,pick:null,done:{},sel:[],elim:[],msg:null},TB=['tiger','zebra','panda','whale','croc','owl'];
+const TS=[
+{t:'ยินดีต้อนรับสู่ป่าปริศนา!',b:['ผู้เล่นหนึ่งคนเป็น "ผู้ให้คำใบ้" คนอื่นเป็น "ผู้ทาย"','ทุกคนอยู่ทีมเดียวกัน ชนะหรือแพ้ไปด้วยกัน','ผู้ให้คำใบ้ห้ามพูด พิมพ์ ชี้ หรือทำท่าทาง — สื่อสารด้วยการ์ดคำใบ้เท่านั้น'],k:'next'},
+{t:'สัตว์ลับ',b:['ผู้ให้คำใบ้จั่วการ์ดลับ 1 ใบ สับรวมกับอีก 11 ใบ แล้ววางเป็นตาราง 4×3','บทเรียนนี้ใช้กระดานเล็ก 6 ใบ และคุณรับบทผู้ให้คำใบ้ก่อน','สัตว์ลับของคุณคือ "เสือโคร่ง" (กรอบทองเรืองแสง) — มีแค่คุณที่เห็น'],k:'next',sec:1},
+{t:'วางคำใบ้แนวตั้ง',b:['การ์ดแนวตั้ง = "สัตว์ลับมีบางอย่างคล้ายตัวนี้"','เลือก "สิงโต" จากมือ แล้วกด "วางแนวตั้ง"'],k:'clue',want:{id:'lion',o:'v'},sec:1},
+{t:'คำใบ้ตีความได้หลายแบบ',b:['สิงโตแนวตั้งอาจหมายถึง:','• เป็นแมวใหญ่เหมือนกัน','• เป็นนักล่ากินเนื้อ','• เป็นสัตว์เลี้ยงลูกด้วยนมตัวใหญ่ มีขน','ไม่มีคำตอบตายตัว ผู้ทายต้องเดาความตั้งใจของผู้ให้คำใบ้ และดูคำใบ้ทุกใบประกอบกัน'],k:'next',sec:1},
+{t:'วางคำใบ้แนวนอน',b:['การ์ดแนวนอน = "สัตว์ลับแตกต่างจากตัวนี้"','เลือก "เพนกวิน" แล้วกด "วางแนวนอน" — อาจหมายถึงสัตว์ลับไม่ใช่นก หรือไม่ได้อยู่เขตขั้วโลก'],k:'clue',want:{id:'penguin',o:'h'},sec:1},
+{t:'สลับเป็นผู้ทาย',b:['ตอนนี้ลองเป็นผู้ทาย อ่านคำใบ้ทั้งสองใบ','แล้วตัดสัตว์ที่ "ไม่ใช่" สัตว์ลับออก 2 ตัว','ระวัง! ถ้าตัดโดนสัตว์ลับ ทีมแพ้ทันที'],k:'elim'},
+{t:'จำนวนการตัดและการชนะ',b:['เกมจริงมี 5 รอบ แต่ละรอบวางคำใบ้ 1 ใบ แล้วตัดสัตว์ตามจำนวนนี้ (ต้องพอดี ห้ามขาดหรือเกิน):'],k:'end'}];
+function tutClues(){const c=[];if(TUT.done[2])c.push({id:'lion',o:'v'});if(TUT.done[4])c.push({id:'penguin',o:'h'});return c;}
+function tutClue(o){const w=TS[TUT.step].want;if(TUT.pick===w.id&&o===w.o){TUT.done[TUT.step]=1;AU.sfx(o==='h'?'rotate':'place');TUT.msg=['ok',o==='v'?'เยี่ยม! สิงโตแนวตั้ง = สัตว์ลับมีบางอย่างคล้ายสิงโต จากนั้นผู้ให้คำใบ้จั่วเติมมือให้ครบ 5 ใบ':'ถูกต้อง! การ์ดหมุนเป็นแนวนอน = สัตว์ลับต่างจากเพนกวิน คำใบ้ทุกใบวางค้างไว้จนจบเกม'];}else TUT.msg=['bad',`ลองเลือก "${AM[w.id].th}" แล้ววาง${w.o==='v'?'แนวตั้ง':'แนวนอน'}`];TUT.pick=null;render();}
+function tutElim(){if(TUT.sel.includes('tiger')){TUT.msg=['bad','💥 โอ๊ะ! คุณตัดเสือโคร่งซึ่งเป็นสัตว์ลับ ในเกมจริงทีมจะแพ้ทันที ลองใหม่อีกครั้ง'];TUT.sel=[];AU.sfx('lose');}else{TUT.elim=TUT.sel.slice();TUT.done[5]=1;TUT.msg=['ok',`✅ ปลอดภัย! ตัด${TUT.sel.map(x=>AM[x].th).join(' และ ')}ออก สัตว์ลับยังรอด`];TUT.sel=[];AU.sfx('elim');}render();}
+function vTut(){const st=TS[TUT.step],clues=tutClues(),canSel=st.k==='elim'&&!TUT.done[5];
+const board=h('div',{class:'tb'},TB.map(id=>{const e=TUT.elim.includes(id),c=card(id,{names:true,cls:[e?'el':'',TUT.sel.includes(id)?'sel':'',st.sec&&id==='tiger'?'sm2':''].join(' ').trim(),onclick:canSel&&!e?()=>{const i=TUT.sel.indexOf(id);if(i>=0)TUT.sel.splice(i,1);else if(TUT.sel.length<2)TUT.sel.push(id);else toast('ตัดได้ 2 ตัวเท่านั้น',1);AU.sfx('click');render();}:null});if(e)c.append(h('div',{class:'stp'},h('span',null,'ตัดออก')));return c;}));
+const cl=h('div',{class:'clues',style:'grid-template-columns:repeat(2,90px);justify-content:center;margin-top:12px'},clues.map(c=>h('div',{class:'cs'},h('div',{class:'cb '+c.o},card(c.id,{mini:true,names:true})),h('span',{class:'cl '+c.o},c.o==='v'?'แนวตั้ง':'แนวนอน'))));
+let inter=null;
+if(st.k==='clue'&&!TUT.done[TUT.step]){const hand=['lion','penguin','rabbit','koala'].filter(x=>!clues.some(c=>c.id===x));inter=[h('div',{class:'hand',style:'grid-template-columns:repeat(4,1fr)'},hand.map(id=>card(id,{mini:true,names:true,cls:TUT.pick===id?'pk':'',onclick:()=>{TUT.pick=id;AU.sfx('click');render();}}))),h('div',{class:'or'},['v','h'].map(o=>h('button',{class:'ob '+o,disabled:!TUT.pick,onclick:()=>tutClue(o)},h('i'),o==='v'?'วางแนวตั้ง':'วางแนวนอน')))];}
+if(canSel)inter=[h('div',{class:'need'},'ต้องตัด ',h('span',{class:'big'},'2'),` ตัว (เลือกแล้ว ${TUT.sel.length})`),h('div',{class:'row'},h('button',{class:'btn red',disabled:TUT.sel.length!==2,onclick:tutElim},'✂ ยืนยันการตัด'))];
+if(st.k==='end')inter=[needTable(),h('p',null,'🏆 ชนะ: ผ่านครบ 5 รอบ (ตัดรวม 11 ตัว) โดยสัตว์ลับรอดเป็นตัวสุดท้าย'),h('p',null,'💥 แพ้: ตัดโดนสัตว์ลับเมื่อไรก็แพ้ทันที'),h('div',{class:'row'},h('button',{class:'btn gold',onclick:()=>go('solo')},'เริ่มเล่นกับบอท'),h('button',{class:'btn gh',onclick:()=>go('menu')},'กลับเมนู'))];
+const canNext=st.k==='next'||TUT.done[TUT.step];
+return h('div',{class:'scr'},hdr('🎓 บทเรียนแบบลงมือเล่น'),h('div',{class:'tut'},h('div',null,board,cl),h('div',{class:'panel'},h('div',{class:'mu'},`ขั้นที่ ${TUT.step+1}/${TS.length}`),h('h3',null,st.t),st.b.map(p=>h('p',{style:'margin:4px 0'},p)),inter,TUT.msg?h('div',{class:'tm '+TUT.msg[0]},TUT.msg[1]):null,
+h('div',{class:'row'},TUT.step>0?h('button',{class:'btn sm gh',onclick:()=>{TUT.step--;TUT.msg=null;TUT.pick=null;render();}},'← ย้อนกลับ'):null,st.k!=='end'?h('button',{class:'btn sm',disabled:!canNext,onclick:()=>{TUT.step++;TUT.msg=null;TUT.pick=null;TUT.sel=[];render();}},'ถัดไป →'):null))));}
+
+/* ===== SELF TESTS ===== */
+function runTests(){const R=[],T=(c,t)=>R.push([!!c,t]);
+T(ANIMALS.length===30&&new Set(ANIMALS.map(a=>a.id)).size===30,'มีการ์ดสัตว์ครบ 30 ใบ ไม่ซ้ำกัน');
+T(ANIMALS.every(a=>SVGD[a.id]&&svgArt(a.id).length>200&&a.where&&a.food&&a.note&&L.cls[a.cls]&&L.diet[a.diet]&&BG[a.bg]),'สัตว์ทุกตัวมีภาพวาดและข้อมูลครบ');
+T(new Set(ANIMALS.map(a=>SVGD[a.id])).size===30,'ภาพสัตว์ทั้ง 30 ภาพไม่ซ้ำกัน');
+T(AM.whale.cls==='mam'&&AM.dolphin.cls==='mam'&&AM.bat.cls==='mam'&&AM.shark.cls==='fish'&&AM.penguin.cls==='bird'&&AM.octopus.cls==='inv'&&AM.frog.cls==='amp'&&AM.croc.cls==='rep','การจำแนกประเภทถูกต้อง (วาฬ โลมา ค้างคาว = สัตว์เลี้ยงลูกด้วยนม)');
+T(ANIMALS.every(a=>a.tr.every(t=>L.tr[t])&&a.hab.every(x=>L.hab[x])&&a.mov.every(x=>L.mov[x])&&a.col.every(x=>L.col[x])&&L.cov[a.cov]),'ป้ายข้อมูลภาษาไทยครบทุกคุณสมบัติ');
+T(NEED.join()==='1,2,3,4,1'&&NEED.reduce((a,b)=>a+b)===11,'กติกา 5 รอบ ตัด 1-2-3-4-1 รวม 11 ตัว');
+let setupOk=true,refillOk=true,ruleOk=true,aiOk=true,wins=0;const NG=200;
+for(let g=0;g<NG;g++){const d=shuffle(ANIMALS.map(a=>a.id)),sec=d[0],grid=shuffle(d.slice(0,12)),hand=d.slice(12,17),pile=d.slice(17);
+if(grid.length!==12||new Set(grid).size!==12||!grid.includes(sec)||hand.length!==5||hand.some(x=>grid.includes(x))||new Set([...grid,...hand,...pile]).size!==30)setupOk=false;
+const clues=[],elim=[];let res=null;
+for(let r=1;r<=5&&!res;r++){const c=grid.filter(x=>!elim.includes(x)),p=aiPickClue(hand,sec,c,clues,NEED[r-1],pick(['easy','normal','hard']));if(!p||!hand.includes(p.id)||grid.includes(p.id))aiOk=false;hand.splice(hand.indexOf(p.id),1);hand.push(pile.shift());if(hand.length!==5)refillOk=false;clues.push({id:p.id,o:p.o});
+const ids=aiElim(c,clues,NEED[r-1],.35);if(ids.length!==NEED[r-1]||new Set(ids).size!==ids.length||ids.some(x=>!c.includes(x)))ruleOk=false;elim.push(...ids);
+if(ids.includes(sec))res='lose';else if(r===5){res='win';const left=grid.filter(x=>!elim.includes(x));if(left.length!==1||left[0]!==sec)ruleOk=false;}}
+if(!res)ruleOk=false;if(res==='win')wins++;}
+T(setupOk,`จัดเกม ${NG} ครั้ง: ตาราง 12 ใบไม่ซ้ำ สัตว์ลับอยู่ในตาราง มือเริ่ม 5 ใบ`);
+T(refillOk,'มือผู้ให้คำใบ้เติมกลับเป็น 5 ใบหลังวางคำใบ้ทุกครั้ง');
+T(aiOk,'บอทผู้ให้คำใบ้เลือกการ์ดจากมือที่ถูกต้องเสมอ');
+T(ruleOk,'จำนวนการตัดถูกต้องทุกรอบ · แพ้ทันทีเมื่อโดนสัตว์ลับ · ชนะเมื่อเหลือตัวเดียว');
+R.push([true,`ℹ️ บอทเล่นกันเอง ${NG} เกม ชนะ ${wins} เกม (${Math.round(wins/NG*100)}%)`]);
+const salt=uid(16),c1=hashStr('lion:'+salt+':g1');T(c1===hashStr('lion:'+salt+':g1')&&c1!==hashStr('tiger:'+salt+':g1'),'รหัสยืนยันสัตว์ลับตรวจสอบย้อนหลังได้');
+const hs=mkHost('ทดสอบ');T(hs.secret===null&&!('hand'in hs)&&!('salt'in hs)&&!('pile'in hs),'สถานะที่โฮสต์ส่งให้ทุกคนไม่มีสัตว์ลับ มือ หรือกองการ์ด');
+const sc=aiElim(['lion','tiger','whale','owl'],[{id:'lion',o:'v'}],1,0);T(sc.length===1&&sc[0]!=='tiger','บอทผู้ทายใช้คำใบ้ได้สมเหตุสมผล (สิงโตแนวตั้ง → ไม่ตัดเสือ)');
+const e1=enc({a:'ทดสอบ'});T(dec(e1)&&dec(e1).a==='ทดสอบ','บันทึกและกู้คืนเกมในเครื่องทำงานได้');
+return R;}
+
+/* ===== INIT ===== */
+window.addEventListener('error',e=>{if(e&&e.message)toast('ข้อผิดพลาด: '+e.message,1);});
+window.addEventListener('unhandledrejection',e=>toast('ข้อผิดพลาด: '+((e.reason&&e.reason.message)||'ไม่ทราบสาเหตุ'),1));
+try{if(new URLSearchParams(location.search).get('room')){MODE='online';screen='online';}}catch(e){}
+render();
+})();
+</script>
+</body>
+</html>
